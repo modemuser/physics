@@ -50,7 +50,7 @@ CI names the built PDFs for a download folder, `Exceptional-Universe-<Level>-<ve
 | Established results (external targets) | the established results on the map, drawn as diamonds; with the named laws in `docs/ESTABLISHED.md` | **`registry/established.json`**: published or measured results, listed before they were tested, each with its `state`, `records` and `runs`; full text in `notes/HOLLOW-DIAMONDS.md` |
 | What is put in | the ledger on the map | records with `status` `put-in` or `adopted` (with `origin`, `sort`, `group`); each section's `putins` in `registry/headlines.json`; the older premises in `docs/PREMISES.md`; numeric settings in `registry/variables.json` |
 | Proofs | `crystal.html` (the Lean tree drawn) | `src/lean/Physics/`, `src/lean/Laws/`, `src/lean/Reached/`, `src/lean/Mixed/`, `src/lean/TopDown/`, `src/lean/Contrib/` (Lean 4, `lakefile.toml`, `lean-toolchain`) |
-| Computations | | `sims/runNNNN/`: a script, `lab_notes.md` (searched first, predictions written before the run, results, failed predictions, limits), and, for most runs, small outputs (`out.txt`, `results.json`) |
+| Computations | | **`src/python/physics/`**: since 11 Dec every computation lives in the package, typed and tested; `sims/runNNNN/`: a short script that calls the package, `lab_notes.md` (searched first, predictions written before the run, results, failed predictions, limits), and, for most runs, small outputs (`out.txt`, `results.json`). Runs before 2263 carry their own scripts, kept as history |
 | Words | | `notes/GLOSSARY.md` (the project's words against standard terms) |
 
 The pages are served by GitHub Pages at https://modemuser.github.io/physics/ (for example
@@ -68,7 +68,7 @@ src/        the physics as programs, one folder a language (the same names in ea
   python/   the package physics (pyproject.toml; installed by requirements.txt): the article's calculations, every quoted number a test (`python -m physics.tests.run_all`)
 paper/      the papers' LaTeX sources and figures
 registry/   the records (registry/results/*.jsonl), the spine's sections (headlines.json), the established results
-sims/       the runs: sims/runNNNN/ with a script and lab_notes.md
+sims/       the runs: sims/runNNNN/ with lab_notes.md and a short script that calls the package (from run 2263 on)
 scripts/    the generators (registry.py map, webbook.py, spine_index.py) and the searches (seen.py)
 tools/      the checks (check.sh and check_*.py), claim.py, claim_pages.py, build_site.sh
 notes/      three notes: GLOSSARY.md, HOLLOW-DIAMONDS.md, two-trees.md
@@ -278,6 +278,12 @@ The same rules hold for people and for automated agents.
 2. **Predict before running.** A new run goes in its own `sims/runNNNN/` (check the name is free) with `lab_notes.md`:
    what was searched, what is tested, the prediction written before the run, the results, failed predictions, slips and
    limits. Report negative results plainly.
+   **The physics lives in the package** (from run 2263 on): a computation a run needs goes into `src/python/physics/`
+   first, typed (pyright strict) and with a test, and the run's script only calls it, prints and writes its outputs:
+   it imports `physics` and has at most 80 lines of code (`tools/check_runs.py`). A run that needs something the
+   package lacks adds it there, not in the run folder. Older runs stay as they are; one is ported into the package
+   when it is redone or a paper cites it. A record that a run computed names the run and, where there is one, the
+   package function and test that reproduce it.
 3. **Never change a statement to make it pass.** No weakened statement, hidden hypothesis, `sorry`, `admit`, `axiom` or
    `native_decide`. Every Lean file has a header saying what is shown and what is NOT shown, and a `Rests on:` line.
 4. **No measured values in the derived tree.** Measured and published values belong in `registry/established.json` and in

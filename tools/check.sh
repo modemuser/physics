@@ -68,4 +68,7 @@ echo "== Gate 5: Forbidden words & no measured-value comparisons in src/lean/Phy
 echo "== Gate 6: Module headers, Rests on put-ins, and Records ids =="
 "$PYTHON" tools/check_headers.py
 
+echo "== Gate 8: A run calls the package (from run 2263 on) =="
+"$PYTHON" tools/check_runs.py
+
 echo "All selected gates completed."

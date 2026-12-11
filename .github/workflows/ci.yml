@@ -98,6 +98,8 @@ jobs:
         run: python3 tools/check_headers.py
       - name: A script for computed records (informative)
         run: python3 tools/check_computations.py
+      - name: A run calls the package (from run 2263 on)
+        run: python3 tools/check_runs.py
 
   # ---------------------------------------------------------------------------------------------
   # Pull requests from outside stay in quarantine (seconds).

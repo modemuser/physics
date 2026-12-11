@@ -369,8 +369,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: pandoc for the web book
-        run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: pandoc for the web book (the version the pages are built with locally; Ubuntu's is too old)
+        run: |
+          curl -sSfL -o /tmp/pandoc.deb https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-1-amd64.deb
+          sudo dpkg -i /tmp/pandoc.deb
+          pandoc --version | head -1
       - uses: actions/download-artifact@v4
         with:
           name: papers

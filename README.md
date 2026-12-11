@@ -256,6 +256,9 @@ on one machine. Each agent saw only part of the work and forgot what had happene
 that held it all together and steered. Because so much was done by machines, nothing here asks to be trusted: every
 claim says how it is checked, and the build checks it.
 
+The longer story, of why and how: [How this was made](HOW-IT-WAS-MADE.md), also
+[on the site](https://modemuser.github.io/physics/how-it-was-made.html).
+
 ## Licences, contributing, citing
 
 - Code, scripts and Lean: Apache License 2.0 ([`LICENSE`](LICENSE)). Text and figures: CC BY 4.0 ([`LICENSE-text`](LICENSE-text)).

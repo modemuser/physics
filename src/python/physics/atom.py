@@ -145,37 +145,53 @@ def kernel_table(L2: int = 128, fit: tuple[float, float] = (10.0, 30.0)) -> tupl
     return _K[L2]
 
 
-@lru_cache(maxsize=32)
-def _solve_net_atom(
+def _build_net_operator(
     L: int,
     m: float,
-    k: int,
     potential: str,
     g_val: float,
     eps: float,
     constraint: str,
     Z: int,
     source_strength: float = 0.2,
-) -> tuple[tuple[tuple[float, int], ...], float]:
-    """Cached raw eigensolver on the L x L x L BCC net; returns (grouped_levels, g_eff)."""
-    import scipy.sparse.linalg as spla
+) -> tuple[
+    NDArray[np.intp],
+    NDArray[np.intp],
+    NDArray[np.intp],
+    NDArray[np.intp],
+    NDArray[np.intp],
+    NDArray[np.intp],
+    NDArray[np.float64],
+    float,
+    Callable[[NDArray[np.float64]], NDArray[np.float64]],
+]:
+    """Build BCC lattice coordinates, potential array, and Hamiltonian matvec."""
     kinf, n = kernel_table()
     ii = np.indices((L, L, L)).reshape(3, -1)
     sel = (ii[0] % 2 == ii[1] % 2) & (ii[1] % 2 == ii[2] % 2)
     xs, ys, zs = ii[0][sel], ii[1][sel], ii[2][sel]
-    def _wrap(a: NDArray[np.intp]) -> NDArray[np.intp]:
+
+    def _wrap_abs(a: NDArray[np.intp]) -> NDArray[np.intp]:
         res_w = a.copy()
         over = res_w > (L // 2)
         res_w[over] = L - res_w[over]
         return res_w
-    dx, dy, dz = _wrap(xs), _wrap(ys), _wrap(zs)
+
+    def _wrap_signed(a: NDArray[np.intp]) -> NDArray[np.intp]:
+        res_s = a.copy()
+        over = res_s > (L // 2)
+        res_s[over] = res_s[over] - L
+        return res_s
+
+    dx, dy, dz = _wrap_abs(xs), _wrap_abs(ys), _wrap_abs(zs)
+    sx, sy, sz = _wrap_signed(xs), _wrap_signed(ys), _wrap_signed(zs)
     r = np.sqrt(dx ** 2.0 + dy ** 2 + dz ** 2)
     inside = (dx < n) & (dy < n) & (dz < n)
     kv_arr: NDArray[np.float64] = 1.0 / (np.pi * np.maximum(r, 1.0))
     kv_arr[inside] = kinf[dx[inside], dy[inside], dz[inside]]
-    if potential == "kernel":
-        v_pot: NDArray[np.float64] = -g_val * kv_arr
-        g_eff = g_val
+    if potential in ("kernel", "coulomb"):
+        v_pot: NDArray[np.float64] = -float(Z) * g_val * kv_arr
+        g_eff = abs(float(Z) * g_val)
     elif potential == "entropic":
         res = info.joint_phase_entropy(kv_arr, Z=Z, constraint=constraint, eps=eps)
         v_pot = np.asarray(res["V_eff"], dtype=np.float64)
@@ -200,7 +216,7 @@ def _solve_net_atom(
         g_eff = abs(float(res["g_em"]) * float(res["product"]))
     else:
         raise ValueError(
-            f"Unknown net_potential: {potential!r} (expected 'kernel', 'entropic', 'gravity', 'base_layer', or 'electric')"
+            f"Unknown net_potential: {potential!r} (expected 'kernel', 'entropic', 'gravity', 'base_layer', 'electric', or 'coulomb')"
         )
 
     q = 2 * np.pi * np.fft.fftfreq(L)
@@ -215,6 +231,26 @@ def _solve_net_atom(
         out_rfft: NDArray[np.float64] = np.fft.irfftn(eq_arr * np.fft.rfftn(grid), s=(L,) * 3, axes=(0, 1, 2))
         return out_rfft[xs, ys, zs] + v_pot * p
 
+    return xs, ys, zs, sx, sy, sz, v_pot, g_eff, mv
+
+
+@lru_cache(maxsize=32)
+def _solve_net_atom(
+    L: int,
+    m: float,
+    k: int,
+    potential: str,
+    g_val: float,
+    eps: float,
+    constraint: str,
+    Z: int,
+    source_strength: float = 0.2,
+) -> tuple[tuple[tuple[float, int], ...], float]:
+    """Cached raw eigensolver on the L x L x L BCC net; returns (grouped_levels, g_eff)."""
+    import scipy.sparse.linalg as spla
+    _xs, _ys, _zs, _sx, _sy, _sz, v_pot, g_eff, mv = _build_net_operator(
+        L, m, potential, g_val, eps, constraint, Z, source_strength
+    )
     n_sites = len(v_pot)
     lin_op_cls: Any = getattr(spla, "LinearOperator")
     eigsh_fn: Any = getattr(spla, "eigsh")
@@ -255,6 +291,13 @@ def _resolve_net_params(
         g_val = float(g)
     elif pot == "electric":
         g_val = float(config.get("electric_coupling"))
+    elif pot == "coulomb":
+        ab_val = float(config.get("a_B")) if a_B is None else float(a_B)
+        coul = config.get("coulomb_attraction")
+        if bool(coul.get("reduced_mass", True)):
+            mp_me = float(config.get("mass_ratio_mp_me"))
+            ab_val = ab_val * (1.0 + 1.0 / mp_me)
+        g_val = math.pi / (math.tan(m_val) * ab_val)
     elif a_B is not None:
         g_val = math.pi / (math.tan(m_val) * float(a_B))
     elif abs(float(config.get("g")) - float(config.DEFAULTS["g"].value)) > 1e-15:
@@ -299,6 +342,81 @@ def net_atom(
     levels, g_eff = _solve_net_atom(L_val, m_val, k_val, pot, g_val, eps, constraint, int(Z), src_strength)
     E1c = -math.tan(m_val) * (g_eff / math.pi) ** 2 / 2.0 if g_eff > 0.0 else -1.0
     return [(float(e / E1c), c) for e, c in levels]
+
+
+def net_atom_states(
+    L: int | None = None,
+    a_B: float | None = None,
+    m: float | None = None,
+    k: int = 5,
+    g: float | None = None,
+    potential: str | None = None,
+    Z: int = 1,
+) -> dict[str, Any]:
+    """Normalized 1s, 2s, and three 2p eigenstates on the BCC net links [CRY-NEW-22]."""
+    import scipy.sparse.linalg as spla
+    k_use = max(int(k), 5)
+    L_val, m_val, _k, pot, g_val, eps, constraint, src_strength = _resolve_net_params(L, a_B, m, k_use, g, potential)
+    _xs, _ys, _zs, sx, sy, sz, v_pot, g_eff, mv = _build_net_operator(
+        L_val, m_val, pot, g_val, eps, constraint, int(Z), src_strength
+    )
+    n_sites = len(v_pot)
+    lin_op_cls: Any = getattr(spla, "LinearOperator")
+    eigsh_fn: Any = getattr(spla, "eigsh")
+    lin_op: Any = lin_op_cls((n_sites, n_sites), matvec=mv, dtype=np.float64)
+    evals_raw, evecs_raw = eigsh_fn(
+        lin_op,
+        k=k_use,
+        which="SA",
+        tol=1e-10,
+        v0=np.random.default_rng(1).normal(size=n_sites),
+        return_eigenvectors=True,
+    )
+    evals = np.asarray(evals_raw, dtype=np.float64)
+    evecs = np.asarray(evecs_raw, dtype=np.float64)
+    order = sorted(range(len(evals)), key=lambda idx: float(evals[idx]))
+    evals = evals[order]
+    evecs = evecs[:, order]
+
+    # Normalize columns to exact unit L2 norm
+    for col in range(evecs.shape[1]):
+        nrm = math.sqrt(float((evecs[:, col] * evecs[:, col]).sum()))
+        evecs[:, col] /= nrm
+
+    coords = np.empty((n_sites, 3), dtype=np.intp)
+    coords[:, 0] = sx
+    coords[:, 1] = sy
+    coords[:, 2] = sz
+    origin_matches = np.nonzero((sx == 0) & (sy == 0) & (sz == 0))[0]
+    origin_idx = int(origin_matches[0])
+
+    psi_1s = evecs[:, 0].copy()
+    if psi_1s[origin_idx] < 0.0:
+        psi_1s = -psi_1s
+    psi_2s = evecs[:, 1].copy()
+    if psi_2s[origin_idx] < 0.0:
+        psi_2s = -psi_2s
+    psi_2p = evecs[:, 2:5].T.copy()
+
+    E1c = -math.tan(m_val) * (g_eff / math.pi) ** 2 / 2.0 if g_eff > 0.0 else -1.0
+    ab_eff = float(config.get("a_B")) if a_B is None else float(a_B)
+    return {
+        "L": L_val,
+        "a_B": ab_eff,
+        "m": m_val,
+        "potential": pot,
+        "g_eff": g_eff,
+        "E1c": E1c,
+        "coords": coords,
+        "origin_idx": origin_idx,
+        "energies_raw": [float(x) for x in evals],
+        "energies_E1c": [float(x / E1c) for x in evals],
+        "psi_1s": psi_1s,
+        "psi_2s": psi_2s,
+        "psi_2p": psi_2p,
+        "evecs": evecs,
+        "v_pot": v_pot,
+    }
 
 
 # ---------------------------------------------------------------------------------------------------- 3. the targets

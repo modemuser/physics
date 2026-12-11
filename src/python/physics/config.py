@@ -97,9 +97,35 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="net_potential",
             value="kernel",
-            meaning="Potential switch in atom.net_atom: 'kernel' (-g K(r)), 'entropic' (-eps H(r)), 'gravity' (-H_e (eps_loc - eps), alias 'base_layer'), or 'electric' (g_em Q1 Q2 K(r) from BitStream signs)",
+            meaning="Potential switch in atom.net_atom: 'kernel' (-g K(r)), 'entropic' (-eps H(r)), 'gravity' (-H_e (eps_loc - eps), alias 'base_layer'), 'electric' (g_em Q1 Q2 K(r) from BitStream signs), or 'coulomb' (textbook -alpha/r put in)",
             kind="put in",
-            used_by=("atom.net_atom", "atom.net_atom_raw", "atom.score"),
+            used_by=("atom.net_atom", "atom.net_atom_raw", "atom.net_atom_states", "atom.score"),
+        ),
+        Setting(
+            name="alpha_em",
+            value=1.0 / 137.035999084,
+            meaning="Put-in fine-structure constant alpha (1/137.036); scale is ratios only, observer ruler is a_B",
+            kind="put in",
+            used_by=("atom.net_atom", "atom.net_atom_states", "hydrogen.MinimalAtom", "hydrogen.scale_ratio_audit"),
+        ),
+        Setting(
+            name="mass_ratio_mp_me",
+            value=1836.15267343,
+            meaning="Put-in proton-to-electron mass ratio m_p/m_e (1836.15); reduced mass factor mu/m_e = 1 / (1 + m_e/m_p)",
+            kind="put in",
+            used_by=("atom.net_atom", "atom.net_atom_states", "hydrogen.MinimalAtom", "hydrogen.scale_ratio_audit"),
+        ),
+        Setting(
+            name="coulomb_attraction",
+            value={
+                "form": "-alpha / r",
+                "ruler": "a_B",
+                "reduced_mass": True,
+                "source": "textbook Coulomb (put in)",
+            },
+            meaning="Textbook Coulomb attraction flagged put in on the observer side, using alpha_em, mass_ratio_mp_me, and ruler a_B",
+            kind="put in",
+            used_by=("atom.net_atom", "atom.net_atom_states", "hydrogen.MinimalAtom"),
         ),
         Setting(
             name="electric_coupling",

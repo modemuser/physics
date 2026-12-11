@@ -194,6 +194,7 @@ def levels_line(m):
 CONTACT = 'physics@misera.org'   # the public contact address (plain in the PDFs; put together in the browser on the pages)
 
 def pre(tex):
+    tex = tex.replace(r'>{\raggedright\arraybackslash}', '')   # pandoc eats the first character of every cell after such a column prefix (11 Dec); the PDF keeps it
     tex = tex.replace('\\href{mailto:' + CONTACT + '}{' + CONTACT + '}', ' WBMAILTOKEN')
     tex = re.sub(r'^\\input\{levels\}\s*$', '', tex, flags=re.M)
     tex = re.sub(r'\\levels\{(\w+)\}', levels_line, tex)

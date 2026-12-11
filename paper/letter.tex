@@ -114,7 +114,7 @@ b = -(\chi_1+\dots+\chi_5), \qquad W b = b, \qquad \langle b, b\rangle = 30 = 5\
 \sum_{t=0}^{29} g_t(a) = \langle a, b\rangle = -\sum_{k=1}^{5}\langle a, \chi_k\rangle .
 \]
 The bits a root carries in a day count how many of the five it meets, and that number is which kind of particle it is
-\mk{L CRY-1676, CRY-1679}.
+\mk{L CRY-1676, CRY-1679}. In the lattice picture of section~5, these five $\chi$ are five of the eight edges at one holon of the tick's nine-cell, with their twenty differences as the edges among them \mk{C CRY-1834; H CRY-NEW-1}.
 
 \paragraph{The multiplets.} With the labels read in the tick's own frame, the 240 roots fall into seven classes of counts, each made of whole multiplets of the standard model's kinds,
 with twelve X and twenty neutral roots beside them and no root left over \mk{L CRY-1588}: the decomposition
@@ -164,6 +164,8 @@ and for the 180 roots whose bits are $0$ or $\pm1$ this is $\omega$, the share o
 \]
 the other 60, the quark doublets, have one tick a day with $|g_t| = 2$, which has no real own time.
 So $\alpha$ is the share of own time and $\omega$ the share of motion: no unit is missing between the count and the clock. On one side of the modem there are ticks; on the other, events.
+
+\paragraph{The loop back as a step along a $\chi$.} The affine reflection $s_0$ acts on roots as $s_0(\chi + n\delta) = s_\theta\chi + (n + \langle\chi, \theta\rangle)\delta$ and on lattice points as $s_0(x) = s_\theta x + \theta$ (standard~\cite{kac1990,humphreys1990}), so a day shifts holons by $A^{30}(x) = x + b$ \mk{C CRY-1835}. On the affine functional $L_{\chi,n}(x) = \langle\chi, x\rangle + n$, the dual shift $L_{\chi,n}(x - b) = \langle\chi, x\rangle + (n - f)$ matches $n \mapsto n - f$ on the stack: we read the stack's level as the holon's position read through the roots, and a day as stepping the holon across the five $\chi$ of its cell \mk{H CRY-NEW-2}.
 
 \paragraph{The projection, both ways.} At nine nodes a root has exactly its two counts, and we read the step $(1, u)$, one tick and $u$ across, in three forms, the line, the circle and the hyperbola: Mercator's projection~\cite{mercator1569,snyder1987} \mk{L CRY-1583}.
 \begin{gather*}
@@ -271,16 +273,16 @@ Counts are never negative, one of the few things we put in, so there is no insid
 
 \section{Back to \texorpdfstring{$E_8$}{E8}: how holons connect, and the nuclei}
 
-\paragraph{One $E_8$ holds the building blocks.} One $E_8$ holds the building blocks and no more. Put a holon at every point of the lattice of $E_8$~\cite{conway1999} and call two adjacent when they differ by a root: 240 neighbours each. What connects them is $E_8$ again \mk{C CRY-1887, CRY-1888}.
+\paragraph{One $E_8$ holds the building blocks.} One $E_8$ holds the building blocks and no more. Put a holon at every point of the lattice of $E_8$~\cite{conway1999} and call two adjacent when they differ by a root: 240 neighbours each. Each chronon is one edge seen from both ends, $+\chi$ from $p$ to $p + \chi$ and $-\chi$ back, so each $\chi$ belongs to two holons and adjacent holons overlap through shared $\chi$ \mk{H CRY-NEW-3}. What connects them is $E_8$ again \mk{C CRY-1887, CRY-1888}.
 
-\paragraph{The triangle and the bracket.} Three holons close a triangle exactly when the bracket of $E_8$ does not vanish, and the largest cell is nine holons (see also~\cite{conway1991}):
+\paragraph{The triangle and the bracket.} A \emph{cell} is a set of mutually adjacent holons; three holons close a triangle exactly when the bracket of $E_8$ does not vanish, and the largest cell is nine holons (see also~\cite{conway1991}):
 \begin{align*}
 &\text{a triangle:} && x \overset{a}{\to} y \overset{b}{\to} z \ \text{ closes} \iff a + b \text{ is a root} \iff [e_a, e_b] \ne 0 \\
 &\text{its sign:} && \text{the signs of the bracket agree round every tetrahedron: the identity of Jacobi} \\
 &\text{the largest cell:} && \text{nine holons } p_0, \dots, p_8, \text{ each adjacent to every other; no tenth} \\
 &\text{all 240 roots:} && 72 \text{ edges } p_j - p_i \ \text{ and } \ 84 + 84 \text{ triangles } \pm\bigl(p_i + p_j + p_k - \tfrac{1}{3}\textstyle\sum p\bigr)
 \end{align*}
-The nine are alike; the last line is the known cut of $E_8$ over $SL(9)$~\cite{godazgar2013}. The tick of section 1 fixes one of the nine, carries five round, the five right-handed electrons, and moves three off the nine \mk{C CRY-1834, CRY-1867, CRY-1872}.
+The nine are alike; the last line is the known cut of $E_8$ over $SL(9)$~\cite{godazgar2013}. The five $\chi$ of section~1 and this nine-cell are one object: the tick of section~1 fixes one of the nine holons, carries five of its eight edges round (the five right-handed electrons, with their twenty differences as the edges among them), and moves three off the nine, swapping the two nine-cells that share the five \mk{C CRY-1834, CRY-1867, CRY-1872; H CRY-NEW-1}.
 
 \paragraph{The shell closures.} Count the roots that $n+1$ of the nine carry \mk{C CRY-1883, CRY-1887, CRY-1868}:
 

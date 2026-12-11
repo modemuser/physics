@@ -342,7 +342,7 @@ In textbook words it is the decomposition
 \]
 under $SU(5)\times SU(5)$: the first $SU(5)$ is that of Georgi and Glashow~\cite{georgi1974,slansky1981}, the second acts on the five; the eight roots that meet none are those of $SU(3)\times SU(2)$.
 
-We read the five as the five $\chi$ of a cell: five lines and ten meetings, $2n = n(n-1)/2$ only at $n = 5$. Carried to the older labels the five are $\alpha_5$ and the partial sums $\alpha_5 + \alpha_6$, $\dots$, up to the node the modem adds: node 5 and the arm 6, 7, 8, 0 \mk{L CRY-1682}.
+We read the five as the five $\chi$ of a cell: five lines and ten meetings, $2n = n(n-1)/2$ only at $n = 5$. Here a \emph{cell} on $E_8$'s lattice is a set of holons each adjacent to every other (every pair differing by a root, $|\chi_i - \chi_j|^2 = 2$); the largest cell has nine holons (section~7), and these five $\chi$ are five of the eight edges at one holon of the tick's nine-cell, with their twenty differences as the edges among them \mk{C CRY-1834, CRY-1887; H CRY-NEW-1}. Carried to the older labels the five are $\alpha_5$ and the partial sums $\alpha_5 + \alpha_6$, $\dots$, up to the node the modem adds: node 5 and the arm 6, 7, 8, 0 \mk{L CRY-1682}.
 
 \paragraph{A bit is a meeting in part.} Tick by tick a bit is such a meeting only in part. With $\theta$ meeting $\chi_k$ alone, for all 240 roots and all thirty ticks
 \[
@@ -503,6 +503,8 @@ After thirty loops the holon $\rho$ --- the whole of $E_8$, one frame --- is as 
 A chronon $\chi$ with a level is a root of E9; the projection $\chi + n\delta \mapsto \chi$ forgets the level \mk{L CRY-1348} \mk{L CRY-1436}. A chronon $\chi$ with $f \ne 0$ returns after $30/\gcd(30,f)$ turns, one or more frames on \mk{L CRY-835}; 28 of the 240 close, 212 never return \mk{L CRY-080}.
 
 A frame is one level --- one holon $\rho$ on the stack, where the modem's inversion turns inside into outside and part into whole.
+
+\paragraph{The loop back as a step along a $\chi$.} The affine reflection $s_0$ acts on roots of affine $E_8$ as $s_0(\chi + n\delta) = s_\theta\chi + (n + \langle\chi, \theta\rangle)\delta$ and on points of $E_8$'s root lattice as $s_0(x) = s_\theta x + \theta$ (standard~\cite{kac1990,humphreys1990}). In the standard order of the nine reflections, one tick on lattice points is $A(x) = Wx + \theta$, and a day shifts every holon by the day vector, $A^{30}(x) = x + b$ \mk{C CRY-1835}. Identifying $\chi + n\delta$ with the affine functional $L_{\chi,n}(x) = \langle\chi, x\rangle + n$, the dual action $(A^{30}\cdot L_{\chi,n})(x) = L_{\chi,n}(x - b) = \langle\chi, x\rangle + (n - f)$ reproduces $n \mapsto n - f$ on the stack. Reading: the stack's level is the holon's position read through the roots, one frame on $E_9$ is one hop on the lattice, and a day moves the holon across the five $\chi$ of its cell \mk{H CRY-NEW-2}.
 \section{E9, the modem: from counting to measuring}\label{sec:modem}
 This section delivers the map at the modem. The two counts a root has at E9 become a latitude, a rapidity, a clock rate and a ruler, and each quantity that is measured is traced to a count below the modem and to the way it crosses.
 \[
@@ -1189,16 +1191,16 @@ for every state (1s to 4f checked), while $\langle u\rangle = \tfrac14, \tfrac12
 
 \paragraph{How far one holon holds the ladder.} Over every subalgebra $sl_2 + sl_2$ of $E_8$ up to conjugacy, constructed root by root (189 characters of the 248), one holon holds levels 1 to $N$ together only for $N \le 4$, and no level above $n = 7$ (three copies of $(3,3)$). The maxima are already reached inside $so(16)$, so the ladder beyond $n = 4$ lives across holons whichever $SO(4)$ the atom's is \mk{C CRY-2088}.
 \paragraph{The nucleus, in counts.}
-Behind the atom stands its nucleus, and here we have counts inside $E_8$ and no energies. One $E_8$ holds the building blocks and no more. Put a holon at every point of the lattice of $E_8$~\cite{conway1999} and call two adjacent when they differ by a root: 240 neighbours each. What connects them is $E_8$ again \mk{C CRY-1887, CRY-1888}.
+Behind the atom stands its nucleus, and here we have counts inside $E_8$ and no energies. One $E_8$ holds the building blocks and no more. Put a holon at every point of the lattice of $E_8$~\cite{conway1999} and call two adjacent when they differ by a root: 240 neighbours each. Each chronon is one edge seen from both ends, $+\chi$ from $p$ to $p + \chi$ and $-\chi$ back, so each $\chi$ belongs to two holons and adjacent holons overlap through shared $\chi$ \mk{H CRY-NEW-3}. What connects them is $E_8$ again \mk{C CRY-1887, CRY-1888}.
 
-\paragraph{The triangle and the bracket.} Three holons close a triangle exactly when the bracket of $E_8$ does not vanish, and the largest cell is nine holons (see also~\cite{conway1991}):
+\paragraph{The triangle and the bracket.} A \emph{cell} is a set of mutually adjacent holons; three holons close a triangle exactly when the bracket of $E_8$ does not vanish, and the largest cell is nine holons (see also~\cite{conway1991}):
 \begin{align*}
 &\text{a triangle:} && x \overset{a}{\to} y \overset{b}{\to} z \ \text{ closes} \iff a + b \text{ is a root} \iff [e_a, e_b] \ne 0 \\
 &\text{its sign:} && \text{the signs of the bracket agree round every tetrahedron: the identity of Jacobi} \\
 &\text{the largest cell:} && \text{nine holons } p_0, \dots, p_8, \text{ each adjacent to every other; no tenth} \\
 &\text{all 240 roots:} && 72 \text{ edges } p_j - p_i \ \text{ and } \ 84 + 84 \text{ triangles } \pm\bigl(p_i + p_j + p_k - \tfrac{1}{3}\textstyle\sum p\bigr)
 \end{align*}
-The nine are alike; the last line is the known cut of $E_8$ over $SL(9)$~\cite{godazgar2013,riccioni2007}. Singling out one of the nine gives the grading over $SL(8)$, $240 = 56 + 56 + 56 + 28 + 28 + 8 + 8$ \mk{C CRY-1867}. The tick fixes one of the nine, carries five round, the five $\chi$ of section 5, the five right-handed electrons, and moves three off the nine: the other three make two sets of eight, which one tick exchanges \mk{C CRY-1834, CRY-1867, CRY-1872}.
+The nine are alike; the last line is the known cut of $E_8$ over $SL(9)$~\cite{godazgar2013,riccioni2007}. Singling out one of the nine gives the grading over $SL(8)$, $240 = 56 + 56 + 56 + 28 + 28 + 8 + 8$ \mk{C CRY-1867}. The five $\chi$ of section~5 and this nine-cell are one object: the tick fixes one of the nine holons, carries five of its eight edges round (the five right-handed electrons, with their twenty differences as the edges among the five), and moves three off the nine, swapping the two nine-cells that share the five \mk{C CRY-1834, CRY-1867, CRY-1872; H CRY-NEW-1}.
 
 \paragraph{The shell closures.} Count the roots that $n+1$ of the nine carry \mk{C CRY-1883, CRY-1887, CRY-1868}:
 

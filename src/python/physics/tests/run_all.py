@@ -16,10 +16,13 @@ import time
 import traceback
 from collections import Counter
 
-from . import registry, test_established, test_laws, test_paper
+from . import registry, test_established, test_laws, test_paper, test_screen
 
 
 def _id(name: str) -> str:
+    m = re.match(r"test_CRY_NEW_(\d+)", name)
+    if m:
+        return f"CRY-NEW-{m.group(1)}"
     m = re.match(r"test_(H|CRY)_(\d+)", name)
     if m:
         return f"{m.group(1)}-{m.group(2)}"
@@ -52,6 +55,7 @@ def main() -> int:
     run_module(test_paper, "paper", results)
     run_module(test_established, "established", results)
     run_module(test_laws, "laws", results)
+    run_module(test_screen, "screen", results)
 
     dia = registry.established()
     state = {d["id"]: d["state"] for d in dia}

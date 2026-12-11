@@ -1,0 +1,861 @@
+"""The modem's screen: tick eigenspaces, symmetric sums Sigma and Lambda, nine-cells, Pi5/round to E12 links, and the 5-fold quasicrystal.
+
+Implements runs 2246-2254 as exact Fraction/integer algebra where rational, and numpy float64 only where sqrt(5) enters
+(always cross-checked against K^2 = 5 P_5 in rationals).
+
+Records cited:
+    CRY-1676  the day's five chi (sum = -b, mutual inner product +1)
+    CRY-1836  Phi_5 intertwiner and Pi_5 : E8 -> M = span_Z(n_1..n_4)
+    CRY-NEW-1 cells on E8's lattice, nine-cells S_a and S_b, five chi as edges
+    CRY-NEW-4 E8 = A4^still + A4 with glue Z/5Z, cut-and-project onto V_(5,1), inflation Sigma, Pisano periods
+    CRY-NEW-5 Lambda = W^2 + W^-2 - I and Pi_5 o Lambda = A_round o Pi_5 with {4, 4, 4} covariance
+    CRY-NEW-12 E8 / Lambda E8 = Z/2 x Z/2, M / A_round M, nine-cell A3 tetrahedron corners in all 4 cosets
+"""
+from __future__ import annotations
+
+import itertools
+import math
+from fractions import Fraction
+from functools import lru_cache
+from typing import Sequence
+
+import numpy as np
+
+from .e8 import CARTAN, I8, INDEX, ROOTS, exact_inverse, inner
+from .tick import day_vector, tick_matrix
+
+U2: tuple[int, ...] = (1, 2, 2, 3, 2, 2, 1, 1)
+PHI: float = (1.0 + math.sqrt(5.0)) / 2.0
+LINKS: tuple[tuple[int, int, int, int], ...] = (
+    (1, 0, 0, 0),
+    (0, 1, 0, 0),
+    (0, 0, 1, 0),
+    (0, 0, 0, 1),
+)
+M_GRAM: tuple[tuple[int, int, int, int], ...] = (
+    (0, -1, -1, -1),
+    (-1, 0, -1, -1),
+    (-1, -1, 0, -1),
+    (-1, -1, -1, 0),
+)
+G5: tuple[tuple[int, int, int, int], ...] = (
+    (0, 0, 1, 1),
+    (1, 0, 0, 1),
+    (0, 1, 0, 1),
+    (0, 0, 0, -1),
+)
+A_ROUND: tuple[tuple[int, int, int, int], ...] = (
+    (-1, 1, 1, 0),
+    (1, -1, 1, 0),
+    (1, 1, -1, 0),
+    (0, 0, 0, 1),
+)
+S2_TAU: tuple[tuple[int, int, int], ...] = (
+    (1, 1, 1),
+    (1, -1, -1),
+    (-1, 1, -1),
+    (-1, -1, 1),
+)
+
+
+# ---- Exact linear algebra helpers (Fraction / integer, no external deps) ------------------------
+
+def _mat_mul(A: Sequence[Sequence], B: Sequence[Sequence]) -> list[list[Fraction]]:
+    m, k_len, n = len(A), len(B), len(B[0])
+    return [
+        [sum((Fraction(A[i][k]) * Fraction(B[k][j]) for k in range(k_len)), Fraction(0)) for j in range(n)]
+        for i in range(m)
+    ]
+
+
+def _mat_mul_int(A: Sequence[Sequence[int]], B: Sequence[Sequence[int]]) -> list[list[int]]:
+    m, k_len, n = len(A), len(B), len(B[0])
+    return [
+        [sum(int(A[i][k]) * int(B[k][j]) for k in range(k_len)) for j in range(n)]
+        for i in range(m)
+    ]
+
+
+def _mat_vec(A: Sequence[Sequence], v: Sequence) -> tuple:
+    out = [sum(A[i][j] * v[j] for j in range(len(v))) for i in range(len(A))]
+    return tuple(out)
+
+
+def _mat_T(A: Sequence[Sequence]) -> list[list]:
+    m, n = len(A), len(A[0])
+    return [[A[i][j] for i in range(m)] for j in range(n)]
+
+
+def _eye_frac(n: int) -> list[list[Fraction]]:
+    return [[Fraction(1 if i == j else 0) for j in range(n)] for i in range(n)]
+
+
+def _to_frac_mat(A: Sequence[Sequence]) -> tuple[tuple[Fraction, ...], ...]:
+    return tuple(tuple(Fraction(x) for x in row) for row in A)
+
+
+def _to_int_mat(A: Sequence[Sequence]) -> tuple[tuple[int, ...], ...]:
+    rows = []
+    for row in A:
+        irow = []
+        for x in row:
+            fx = Fraction(x)
+            if fx.denominator != 1:
+                raise ValueError(f"Expected integer matrix entry, got {fx}")
+            irow.append(int(fx.numerator))
+        rows.append(tuple(irow))
+    return tuple(rows)
+
+
+def matrix_det(M: Sequence[Sequence]) -> Fraction:
+    """Exact determinant over Fraction by bare Gaussian elimination."""
+    n = len(M)
+    A = [[Fraction(x) for x in row] for row in M]
+    det = Fraction(1)
+    for c in range(n):
+        piv = next((r for r in range(c, n) if A[r][c] != 0), None)
+        if piv is None:
+            return Fraction(0)
+        if piv != c:
+            A[c], A[piv] = A[piv], A[c]
+            det = -det
+        pv = A[c][c]
+        det *= pv
+        for r in range(c + 1, n):
+            if A[r][c] != 0:
+                fac = A[r][c] / pv
+                for j in range(c, n):
+                    A[r][j] -= fac * A[c][j]
+    return det
+
+
+def smith_normal_form(M: Sequence[Sequence[int]]) -> tuple[int, ...]:
+    """Exact integer Smith normal form invariant factors (d_1 | d_2 | ... | d_k)."""
+    m = len(M)
+    n = len(M[0]) if m else 0
+    A = [[int(M[i][j]) for j in range(n)] for i in range(m)]
+    k = 0
+    limit = min(m, n)
+    while k < limit:
+        best = None
+        bi = bj = k
+        for i in range(k, m):
+            for j in range(k, n):
+                v = abs(A[i][j])
+                if v != 0 and (best is None or v < best):
+                    best = v
+                    bi, bj = i, j
+        if best is None:
+            break
+        if bi != k:
+            A[k], A[bi] = A[bi], A[k]
+        if bj != k:
+            for i in range(m):
+                A[i][k], A[i][bj] = A[i][bj], A[i][k]
+        if A[k][k] < 0:
+            A[k] = [-x for x in A[k]]
+        piv = A[k][k]
+        changed = False
+        for i in range(k + 1, m):
+            if A[i][k] != 0:
+                q = A[i][k] // piv
+                for j in range(k, n):
+                    A[i][j] -= q * A[k][j]
+                if A[i][k] != 0:
+                    changed = True
+        if changed:
+            continue
+        for j in range(k + 1, n):
+            if A[k][j] != 0:
+                q = A[k][j] // piv
+                for i in range(k, m):
+                    A[i][j] -= q * A[i][k]
+                if A[k][j] != 0:
+                    changed = True
+        if changed:
+            continue
+        bad = None
+        for i in range(k + 1, m):
+            for j in range(k + 1, n):
+                if A[i][j] % piv != 0:
+                    bad = i
+                    break
+            if bad is not None:
+                break
+        if bad is not None:
+            for j in range(k, n):
+                A[k][j] += A[bad][j]
+            continue
+        k += 1
+    return tuple(A[i][i] for i in range(limit))
+
+
+# ---- 1. Tick powers, eigenspace projectors, K, and V_(5,1) / V_(5,2) planes ---------------------
+
+@lru_cache(maxsize=1)
+def tick_powers() -> tuple[tuple[tuple[int, ...], ...], ...]:
+    """Exact powers W^0 .. W^29 (W^30 = I) of the tick matrix on R^8."""
+    W = [[int(x) for x in row] for row in tick_matrix()]
+    eye = [[1 if i == j else 0 for j in range(8)] for i in range(8)]
+    pows = [eye]
+    for _ in range(29):
+        pows.append(_mat_mul_int(W, pows[-1]))
+    return tuple(tuple(tuple(r) for r in M) for M in pows)
+
+
+def _tick_projector(coef_fn) -> tuple[tuple[Fraction, ...], ...]:
+    pows = tick_powers()
+    out = [[Fraction(0) for _ in range(8)] for _ in range(8)]
+    for t in range(30):
+        w = Fraction(coef_fn(t), 30)
+        if w == 0:
+            continue
+        Mt = pows[t]
+        for i in range(8):
+            for j in range(8):
+                out[i][j] += w * Mt[i][j]
+    return tuple(tuple(r) for r in out)
+
+
+@lru_cache(maxsize=1)
+def P1() -> tuple[tuple[Fraction, ...], ...]:
+    """Orthogonal projector onto the 1D day-vector line b = span_R(day_vector)."""
+    return _tick_projector(lambda t: 1)
+
+
+@lru_cache(maxsize=1)
+def P2() -> tuple[tuple[Fraction, ...], ...]:
+    """Orthogonal projector onto the 1D alternating line u2 (W u2 = -u2)."""
+    return _tick_projector(lambda t: 1 if t % 2 == 0 else -1)
+
+
+@lru_cache(maxsize=1)
+def P3() -> tuple[tuple[Fraction, ...], ...]:
+    """Orthogonal projector onto the 2D three-fold clock plane V_3."""
+    return _tick_projector(lambda t: 2 if t % 3 == 0 else -1)
+
+
+@lru_cache(maxsize=1)
+def P5() -> tuple[tuple[Fraction, ...], ...]:
+    """Orthogonal projector onto the 4D five-fold subspace V_5."""
+    return _tick_projector(lambda t: 4 if t % 5 == 0 else -1)
+
+
+@lru_cache(maxsize=1)
+def PV4() -> tuple[tuple[Fraction, ...], ...]:
+    """Orthogonal projector P1 + P2 + P3 onto V_4 = V_5^perp."""
+    p1, p2, p3 = P1(), P2(), P3()
+    return tuple(
+        tuple(p1[i][j] + p2[i][j] + p3[i][j] for j in range(8))
+        for i in range(8)
+    )
+
+
+@lru_cache(maxsize=1)
+def K_operator() -> tuple[tuple[Fraction, ...], ...]:
+    """Exact rational operator K = (2(W + W^-1) + I) P5 with K^2 = 5 P5."""
+    pows = tick_powers()
+    W = pows[1]
+    Winv = pows[29]
+    comb = [
+        [Fraction(2 * (W[i][j] + Winv[i][j]) + (1 if i == j else 0)) for j in range(8)]
+        for i in range(8)
+    ]
+    return _to_frac_mat(_mat_mul(comb, P5()))
+
+
+def check_K_squared() -> bool:
+    """Verify K^2 == 5 * P5 in exact Fraction arithmetic."""
+    K = K_operator()
+    K2 = _mat_mul(K, K)
+    p5 = P5()
+    return all(K2[i][j] == 5 * p5[i][j] for i in range(8) for j in range(8))
+
+
+def P5_plus() -> np.ndarray:
+    """Projector (P5 + K / sqrt(5)) / 2 onto the 72-degree screen plane V_(5,1) [CRY-NEW-4]."""
+    assert check_K_squared()
+    p5 = np.array([[float(x) for x in r] for r in P5()], dtype=np.float64)
+    k5 = np.array([[float(x) for x in r] for r in K_operator()], dtype=np.float64)
+    return 0.5 * (p5 + k5 / math.sqrt(5.0))
+
+
+def P5_minus() -> np.ndarray:
+    """Projector (P5 - K / sqrt(5)) / 2 onto the 144-degree window plane V_(5,2) [CRY-NEW-4]."""
+    assert check_K_squared()
+    p5 = np.array([[float(x) for x in r] for r in P5()], dtype=np.float64)
+    k5 = np.array([[float(x) for x in r] for r in K_operator()], dtype=np.float64)
+    return 0.5 * (p5 - k5 / math.sqrt(5.0))
+
+
+def P5_planes() -> tuple[np.ndarray, np.ndarray]:
+    """Pair (P5_plus, P5_minus) splitting V_5 into the 72-degree and 144-degree eigenplanes."""
+    return P5_plus(), P5_minus()
+
+
+# ---- 2. Symmetric sums Sigma and Lambda ---------------------------------------------------------
+
+@lru_cache(maxsize=1)
+def sigma_matrix() -> tuple[tuple[int, ...], ...]:
+    """Integer one-tick symmetric sum Sigma = I + W + W^-1 on E8 [CRY-NEW-4, CRY-NEW-12]."""
+    pows = tick_powers()
+    I, W, Winv = pows[0], pows[1], pows[29]
+    return tuple(
+        tuple(int(I[i][j] + W[i][j] + Winv[i][j]) for j in range(8))
+        for i in range(8)
+    )
+
+
+@lru_cache(maxsize=1)
+def lambda_matrix() -> tuple[tuple[int, ...], ...]:
+    """Integer two-tick symmetric sum Lambda = W^2 + W^-2 - I = Sigma^2 - 2 Sigma - 2 I, det 4 [CRY-NEW-5, CRY-NEW-12]."""
+    pows = tick_powers()
+    I, W2, Winv2 = pows[0], pows[2], pows[28]
+    return tuple(
+        tuple(int(W2[i][j] + Winv2[i][j] - I[i][j]) for j in range(8))
+        for i in range(8)
+    )
+
+
+def sigma_action(v: Sequence[int]) -> tuple[int, ...]:
+    """Apply Sigma = I + W + W^-1 to an 8D root-lattice vector."""
+    S = sigma_matrix()
+    return tuple(sum(S[i][j] * int(v[j]) for j in range(8)) for i in range(8))
+
+
+def lambda_action(v: Sequence[int]) -> tuple[int, ...]:
+    """Apply Lambda = W^2 + W^-2 - I to an 8D root-lattice vector."""
+    L = lambda_matrix()
+    return tuple(sum(L[i][j] * int(v[j]) for j in range(8)) for i in range(8))
+
+
+def eigenvalues_on_parts() -> dict[str, dict]:
+    """Eigenvalues of Sigma and Lambda on the five orthogonal eigenspaces of W [CRY-NEW-12].
+
+    Verifies Sigma * P_i = lambda_i * P_i and Lambda * P_i = mu_i * P_i exactly (with K = sqrt(5)(P5+ - P5-)).
+    """
+    S = _to_frac_mat(sigma_matrix())
+    L = _to_frac_mat(lambda_matrix())
+    p1, p2, p3, p5 = P1(), P2(), P3(), P5()
+    K = K_operator()
+    assert _mat_mul(S, p1) == [[3 * p1[i][j] for j in range(8)] for i in range(8)]
+    assert _mat_mul(L, p1) == [[p1[i][j] for j in range(8)] for i in range(8)]
+    assert _mat_mul(S, p2) == [[-p2[i][j] for j in range(8)] for i in range(8)]
+    assert _mat_mul(L, p2) == [[p2[i][j] for j in range(8)] for i in range(8)]
+    assert _mat_mul(S, p3) == [[Fraction(0) for _ in range(8)] for _ in range(8)]
+    assert _mat_mul(L, p3) == [[-2 * p3[i][j] for j in range(8)] for i in range(8)]
+    # Exact algebraic check on V_5: Sigma P_5 = (P_5 + K)/2 and Lambda P_5 = (-3 P_5 - K)/2
+    # Since K = sqrt(5) on V_(5,1) and -sqrt(5) on V_(5,2), this gives phi, -1/phi and -phi^2, -1/phi^2.
+    SP5 = _mat_mul(S, p5)
+    LP5 = _mat_mul(L, p5)
+    assert all(2 * SP5[i][j] == p5[i][j] + K[i][j] for i in range(8) for j in range(8))
+    assert all(2 * LP5[i][j] == -3 * p5[i][j] - K[i][j] for i in range(8) for j in range(8))
+    return {
+        "b": {"dim": 1, "sigma": Fraction(3), "lambda": Fraction(1)},
+        "u2": {"dim": 1, "sigma": Fraction(-1), "lambda": Fraction(1)},
+        "V3": {"dim": 2, "sigma": Fraction(0), "lambda": Fraction(-2)},
+        "V(5,1)": {"dim": 2, "sigma": PHI, "lambda": -(PHI * PHI)},
+        "V(5,2)": {"dim": 2, "sigma": -1.0 / PHI, "lambda": -1.0 / (PHI * PHI)},
+    }
+
+
+# ---- 3. Cells, nine-cells S_a and S_b, and the five chi ----------------------------------------
+
+def is_cell(points: Sequence[Sequence[int]]) -> bool:
+    """Return True iff every pair of distinct points has E8 squared distance 2 and all points are distinct [CRY-NEW-1]."""
+    pts = [tuple(int(x) for x in p) for p in points]
+    n = len(pts)
+    if len(set(pts)) != n:
+        return False
+    for i in range(n):
+        pi = pts[i]
+        for j in range(i + 1, n):
+            pj = pts[j]
+            diff = tuple(pi[k] - pj[k] for k in range(8))
+            if inner(diff, diff) != 2:
+                return False
+    return True
+
+
+@lru_cache(maxsize=1)
+def five_chi() -> tuple[tuple[int, ...], ...]:
+    """The tick's ordered five chi roots (sum = -b, mutual inner products +1, W chi_k = chi_{(k+1)%5}) [CRY-1676, CRY-NEW-1]."""
+    b = tuple(int(x) for x in day_vector())
+    W = np.array(tick_matrix(), dtype=np.int64)
+    cands = [r for r in ROOTS if inner(r, b) == -6]
+    # All 5 roots in cands with sum == -b and mutual inner products == 1 form a unique 5-set
+    for comb in itertools.combinations(cands, 5):
+        if tuple(sum(comb[a][k] for a in range(5)) for k in range(8)) != tuple(-x for x in b):
+            continue
+        if all(inner(comb[i], comb[j]) == 1 for i in range(5) for j in range(i + 1, 5)):
+            ordered = [comb[0]]
+            for _ in range(4):
+                ordered.append(tuple(int(x) for x in (W @ np.array(ordered[-1], dtype=np.int64))))
+            assert set(ordered) == set(comb)
+            assert tuple(int(x) for x in (W @ np.array(ordered[-1], dtype=np.int64))) == ordered[0]
+            return tuple(ordered)
+    raise RuntimeError("Could not locate five_chi in ROOTS")
+
+
+@lru_cache(maxsize=1)
+def nine_cells() -> tuple[tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ...]]:
+    """Return (S_a, S_b): the two nine-cells containing origin and the five chi, swapped by W [CRY-NEW-1].
+
+    Each nine-cell is ordered [p0, h1..h5, a1..a3] where p0 = 0, h1..h5 = five_chi(), and a_k / b_k follow
+    the 6-cycle W(a_0) = b_0, W(b_0) = a_1, W(a_1) = b_1, W(b_1) = a_2, W(a_2) = b_2, W(b_2) = a_0.
+    """
+    chi = five_chi()
+    chi_set = set(chi)
+    W = np.array(tick_matrix(), dtype=np.int64)
+    join = [r for r in ROOTS if r not in chi_set and all(inner(r, h) == 1 for h in chi)]
+    assert len(join) == 6
+    three_a_set = [r for r in join if inner(r, U2) == -1]
+    three_b_set = [r for r in join if inner(r, U2) == 1]
+    assert len(three_a_set) == 3 and len(three_b_set) == 3
+    a0 = min(three_a_set)
+    step = lambda v: tuple(int(x) for x in (W @ np.array(v, dtype=np.int64)))
+    b0 = step(a0)
+    a1 = step(b0)
+    b1 = step(a1)
+    a2 = step(b1)
+    b2 = step(a2)
+    assert step(b2) == a0
+    origin = (0,) * 8
+    S_a = (origin,) + chi + (a0, a1, a2)
+    S_b = (origin,) + chi + (b0, b1, b2)
+    assert is_cell(S_a) and is_cell(S_b)
+    return S_a, S_b
+
+
+def nine_cell_edges(cell: Sequence[Sequence[int]]) -> list[tuple[int, ...]]:
+    """The 72 directed root edges p_j - p_i (i != j) of a nine-cell [CRY-NEW-1]."""
+    pts = [tuple(int(x) for x in p) for p in cell]
+    return [tuple(pts[j][k] - pts[i][k] for k in range(8)) for i in range(len(pts)) for j in range(len(pts)) if i != j]
+
+
+def nine_cell_triangles(cell: Sequence[Sequence[int]]) -> list[tuple[int, ...]]:
+    """The 168 signed barycentric triangle vectors +- (p_i + p_j + p_k - (sum p)/3) of a nine-cell [CRY-NEW-1]."""
+    pts = [tuple(int(x) for x in p) for p in cell]
+    s3 = tuple(sum(pts[m][k] for m in range(len(pts))) // 3 for k in range(8))
+    out: list[tuple[int, ...]] = []
+    for i, j, m in itertools.combinations(range(len(pts)), 3):
+        v = tuple(pts[i][k] + pts[j][k] + pts[m][k] - s3[k] for k in range(8))
+        out.append(v)
+        out.append(tuple(-x for x in v))
+    return out
+
+
+@lru_cache(maxsize=1)
+def movers() -> tuple[tuple[int, ...], ...]:
+    """The 20 E8 roots lying purely in V_5 (P5 r == r)."""
+    p5 = P5()
+    return tuple(r for r in ROOTS if _mat_vec(p5, r) == tuple(Fraction(x) for x in r))
+
+
+@lru_cache(maxsize=1)
+def still_roots() -> tuple[tuple[int, ...], ...]:
+    """The 20 E8 roots lying purely in V_4 = V_5^perp (P5 r == 0)."""
+    p5 = P5()
+    zero = (Fraction(0),) * 8
+    return tuple(r for r in ROOTS if _mat_vec(p5, r) == zero)
+
+
+# ---- 4. Maps Pi5 and round = Pi5 o Lambda to E12's four null links -----------------------------
+
+@lru_cache(maxsize=1)
+def _v4_setup() -> tuple[list[list[Fraction]], list[list[Fraction]]]:
+    """Return (BV4_8x4, Phi5_4x4) matching CRY-1836 and run 2246."""
+    p3 = P3()
+    a2_roots = [r for r in ROOTS if _mat_vec(p3, r) == tuple(Fraction(x) for x in r)]
+    W = tick_matrix()
+    r1 = a2_roots[0]
+    Wr1 = tuple(int(x) for x in (W @ np.array(r1, dtype=np.int64)))
+    r2w = next(r for r in a2_roots if inner(r, r1) == -1 and r == Wr1)
+    b = tuple(int(x) for x in day_vector())
+    cols = [b, U2, r1, r2w]
+    BV4 = [[Fraction(cols[j][i]) for j in range(4)] for i in range(8)]
+    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
+    GV4 = _mat_mul(_mat_mul(_mat_T(BV4), C8), BV4)
+    GV4_inv = exact_inverse(GV4)
+    W_frac = [[Fraction(int(W[i, j])) for j in range(8)] for i in range(8)]
+    WBV4 = _mat_mul(W_frac, BV4)
+    WV4 = _mat_mul(GV4_inv, _mat_mul(_mat_T(BV4), _mat_mul(C8, WBV4)))
+    w0 = [Fraction(0), Fraction(0), Fraction(-2, 3), Fraction(-1, 3)]
+    w1 = _mat_vec(WV4, w0)
+    w2 = _mat_vec(WV4, w1)
+    cfive = [
+        [Fraction(1, 15) + w[0], w[1], w[2], w[3]] for w in (w0, w1, w2)
+    ] + [
+        [Fraction(-1, 10), Fraction(1, 2), Fraction(0), Fraction(0)],
+        [Fraction(-1, 10), Fraction(-1, 2), Fraction(0), Fraction(0)],
+    ]
+    Phi5 = [
+        [cfive[0][i], cfive[1][i], cfive[2][i], -cfive[3][i]]
+        for i in range(4)
+    ]
+    return BV4, Phi5
+
+
+@lru_cache(maxsize=1)
+def phi5_matrix() -> tuple[tuple[Fraction, ...], ...]:
+    """The 4x4 rational intertwiner Phi_5 from link coordinates M to BV4 coordinates [CRY-1836]."""
+    _, Phi5 = _v4_setup()
+    return _to_frac_mat(Phi5)
+
+
+@lru_cache(maxsize=1)
+def pi5_matrix() -> tuple[tuple[int, ...], ...]:
+    """The exact 4x8 integer matrix Pi_5 = Phi_5^-1 o P_V4 sending E8 to E12 null links M [CRY-1836, CRY-NEW-5]."""
+    BV4, Phi5 = _v4_setup()
+    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
+    GV4 = _mat_mul(_mat_mul(_mat_T(BV4), C8), BV4)
+    V4_from_E8 = _mat_mul(exact_inverse(GV4), _mat_mul(_mat_T(BV4), C8))
+    Pi5 = _mat_mul(exact_inverse(Phi5), V4_from_E8)
+    return _to_int_mat(Pi5)
+
+
+@lru_cache(maxsize=1)
+def round_matrix() -> tuple[tuple[int, ...], ...]:
+    """The exact 4x8 integer matrix round = Pi_5 o Lambda = A_round o Pi_5 [CRY-NEW-5]."""
+    M = _mat_mul_int(pi5_matrix(), lambda_matrix())
+    M_alt = _mat_mul_int(A_ROUND, pi5_matrix())
+    assert M == M_alt
+    return tuple(tuple(r) for r in M)
+
+
+def pi5(v: Sequence) -> tuple:
+    """Project an 8D vector onto E12's four null link coordinates M = span_Z(n_1..n_4) via Pi_5 [CRY-1836]."""
+    P = pi5_matrix()
+    if all(isinstance(x, (int, np.integer)) for x in v):
+        iv = [int(x) for x in v]
+        return tuple(sum(P[i][j] * iv[j] for j in range(8)) for i in range(4))
+    fv = [Fraction(x) for x in v]
+    return tuple(sum(P[i][j] * fv[j] for j in range(8)) for i in range(4))
+
+
+def round_map(v: Sequence) -> tuple:
+    """Project an 8D vector onto E12's four null link coordinates via round = Pi_5 o Lambda [CRY-NEW-5]."""
+    R = round_matrix()
+    if all(isinstance(x, (int, np.integer)) for x in v):
+        iv = [int(x) for x in v]
+        return tuple(sum(R[i][j] * iv[j] for j in range(8)) for i in range(4))
+    fv = [Fraction(x) for x in v]
+    return tuple(sum(R[i][j] * fv[j] for j in range(8)) for i in range(4))
+
+
+def minkowski_norm(m: Sequence) -> int | Fraction:
+    """Exact Minkowski squared norm m^T (I_4 - J_4) m = sum m_i^2 - (sum m_i)^2 on E12 links."""
+    s = sum(m)
+    sq = sum(x * x for x in m)
+    return sq - s * s
+
+
+def causal_kind(m: Sequence) -> str:
+    """Classify a link vector m into 'zero', 'null', 'time-like' (<0), or 'space-like' (>0)."""
+    if all(x == 0 for x in m):
+        return "zero"
+    n = minkowski_norm(m)
+    return "time-like" if n < 0 else "null" if n == 0 else "space-like"
+
+
+def own_time(m: Sequence) -> int | Fraction:
+    """Own time coordinate T = m_0 + m_1 + m_2 + m_3 along tau = (1, 1, 1, 1)."""
+    return sum(m)
+
+
+def space_tau(m: Sequence) -> tuple[Fraction, Fraction, Fraction]:
+    """Orthonormal 3D spatial vector (1/2) S_2^T m in the rest frame of tau = (1, 1, 1, 1) [CRY-NEW-5]."""
+    m0, m1, m2, m3 = (Fraction(x) for x in m)
+    return (
+        Fraction(m0 + m1 - m2 - m3, 2),
+        Fraction(m0 - m1 + m2 - m3, 2),
+        Fraction(m0 - m1 - m2 + m3, 2),
+    )
+
+
+def covariance_matrix(map_4x8: Sequence[Sequence]) -> tuple[tuple[Fraction, ...], ...]:
+    """Exact 3x3 Frame (T) covariance S_tau M C_8^-1 M^T S_tau^T [CRY-NEW-5]."""
+    S_tau_T = [[Fraction(S2_TAU[i][j], 2) for i in range(4)] for j in range(3)]  # 3 x 4
+    SM = _mat_mul(S_tau_T, map_4x8)  # 3 x 8
+    C8_inv = exact_inverse(CARTAN.tolist())
+    cov = _mat_mul(_mat_mul(SM, C8_inv), _mat_T(SM))
+    return _to_frac_mat(cov)
+
+
+def round_coset(v: Sequence[int]) -> tuple[int, int]:
+    """Coset representative in E8 / Lambda E8 = M / A_round M = Z/2 x Z/2 [CRY-NEW-12]."""
+    m = pi5(v)
+    return (int(m[0] - m[2]) % 2, int(m[1] - m[2]) % 2)
+
+
+@lru_cache(maxsize=1)
+def tetrahedron_corners() -> tuple[tuple[int, ...], ...]:
+    """Four corners (h1, a1, a2, a3) of the nine-cell's A3 tetrahedron in all 4 cosets of E8 / Lambda E8 [CRY-NEW-12]."""
+    S_a, _ = nine_cells()
+    # S_a = (p0, h1..h5, a1..a3)
+    return (S_a[1], S_a[6], S_a[7], S_a[8])
+
+
+# ---- 5. Quasicrystal cut-and-project, A4 inflation, and Pisano periods -------------------------
+
+def _find_a4_simple(roots_sub: Sequence[tuple[int, ...]]) -> tuple[tuple[int, ...], ...]:
+    """Find four roots inside an A4 root subset forming a linear A4 Dynkin chain."""
+    for a in roots_sub:
+        for b_r in [x for x in roots_sub if inner(a, x) == -1]:
+            for c_r in [x for x in roots_sub if inner(a, x) == 0 and inner(b_r, x) == -1]:
+                for d_r in [x for x in roots_sub if inner(a, x) == 0 and inner(b_r, x) == 0 and inner(c_r, x) == -1]:
+                    return (a, b_r, c_r, d_r)
+    raise RuntimeError("No A4 simple basis found in root subset")
+
+
+@lru_cache(maxsize=1)
+def a4_basis() -> tuple[tuple[int, ...], ...]:
+    """Four simple roots spanning A4 = E8 cap V_5 (movers, det 5) [CRY-NEW-4]."""
+    return _find_a4_simple(movers())
+
+
+@lru_cache(maxsize=1)
+def a4_still_basis() -> tuple[tuple[int, ...], ...]:
+    """Four simple roots spanning A4^still = E8 cap V_4 (still roots, det 5) [CRY-NEW-4]."""
+    return _find_a4_simple(still_roots())
+
+
+@lru_cache(maxsize=1)
+def e8_glue_generator() -> tuple[tuple[int, ...], tuple[Fraction, ...], tuple[Fraction, ...]]:
+    """Return (root, coords_still, coords_a4) generating E8 / (A4^still + A4) = Z/5Z [CRY-NEW-4]."""
+    st = a4_still_basis()
+    mv = a4_basis()
+    cols = st + mv
+    B8 = [[Fraction(cols[j][i]) for j in range(8)] for i in range(8)]
+    B8_inv = exact_inverse(B8)
+    for r in ROOTS:
+        c = _mat_vec(B8_inv, r)
+        if any(x.denominator == 5 for x in c):
+            c_st = c[:4]
+            c_a4 = c[4:]
+            # Pick canonical generator with |P_V4(r)|^2 == 4/5
+            v_st = tuple(sum(c_st[j] * st[j][i] for j in range(4)) for i in range(8))
+            n2 = sum(v_st[i] * CARTAN[i, j] * v_st[j] for i in range(8) for j in range(8))
+            if n2 == Fraction(4, 5):
+                return r, c_st, c_a4
+    raise RuntimeError("No glue generator found")
+
+
+@lru_cache(maxsize=1)
+def sigma_on_a4() -> tuple[tuple[int, ...], ...]:
+    """Exact 4x4 unimodular integer matrix of Sigma = I + W + W^-1 in the A4 basis [CRY-NEW-4]."""
+    B_a4 = [[Fraction(a4_basis()[j][i]) for j in range(4)] for i in range(8)]
+    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
+    G_a4 = _mat_mul(_mat_mul(_mat_T(B_a4), C8), B_a4)
+    S_frac = _to_frac_mat(sigma_matrix())
+    SB = _mat_mul(S_frac, B_a4)
+    M = _mat_mul(exact_inverse(G_a4), _mat_mul(_mat_T(B_a4), _mat_mul(C8, SB)))
+    return _to_int_mat(M)
+
+
+@lru_cache(maxsize=1)
+def _screen_basis_data() -> dict:
+    """Orthonormal bases and exact-projection matrices for V_(5,1), V_(5,2), and V_4."""
+    C8 = CARTAN.astype(np.float64)
+    W = tick_matrix().astype(np.float64)
+    P51, P52 = P5_planes()
+    B_a4 = np.array(a4_basis(), dtype=np.float64).T   # 8 x 4
+    B_st = np.array(a4_still_basis(), dtype=np.float64).T  # 8 x 4
+
+    def norm_e8(v: np.ndarray) -> np.ndarray:
+        return v / math.sqrt(float(v @ C8 @ v))
+
+    m0 = B_a4[:, 0]
+    e1 = norm_e8(P51 @ m0)
+    We1 = W @ e1
+    e2 = norm_e8(We1 - float(We1 @ C8 @ e1) * e1)
+
+    f1 = norm_e8(P52 @ m0)
+    Wf1 = W @ f1
+    f2 = norm_e8(Wf1 - float(Wf1 @ C8 @ f1) * f1)
+
+    # Orthonormal basis for V_4 (4 x 8 row-action matrix MV4_8)
+    G_st = B_st.T @ C8 @ B_st
+    U_st = np.linalg.cholesky(G_st).T  # G_st = U^T U -> y^T G_st y = ||U y||^2
+    # Wait: M51_a4 maps A4 coeffs -> R^2, M52_a4 maps A4 coeffs -> R^2, U_st maps A4_still coeffs -> R^4
+    P51_8 = np.vstack([e1 @ C8, e2 @ C8])  # 2 x 8
+    P52_8 = np.vstack([f1 @ C8, f2 @ C8])  # 2 x 8
+    # V_4 orthonormal projector 4 x 8: U_st @ G_st^-1 @ B_st.T @ C8
+    G_st_inv = np.linalg.inv(G_st)
+    PV4_8 = U_st @ G_st_inv @ B_st.T @ C8  # 4 x 8
+
+    M51_a4 = P51_8 @ B_a4  # 2 x 4
+    M52_a4 = P52_8 @ B_a4  # 2 x 4
+    return {
+        "e1": e1, "e2": e2, "f1": f1, "f2": f2,
+        "P51_8": P51_8, "P52_8": P52_8, "PV4_8": PV4_8,
+        "M51_a4": M51_a4, "M52_a4": M52_a4, "MV4_st": U_st,
+        "G_a4": B_a4.T @ C8 @ B_a4, "G_st": G_st,
+        "B_a4": B_a4, "B_st": B_st,
+    }
+
+
+def project_screen(v: Sequence[float] | np.ndarray) -> tuple[float, float]:
+    """Project an 8D vector onto the 72-degree screen plane V_(5,1) in orthonormal E8 coordinates [CRY-NEW-4]."""
+    arr = np.asarray(v, dtype=np.float64)
+    p = _screen_basis_data()["P51_8"] @ arr
+    return float(p[0]), float(p[1])
+
+
+def project_window(v: Sequence[float] | np.ndarray) -> tuple[tuple[float, float], tuple[float, float, float, float]]:
+    """Project an 8D vector onto the complementary 6-space: (V_(5,2), V_4) orthonormal coordinates [CRY-NEW-4]."""
+    arr = np.asarray(v, dtype=np.float64)
+    d = _screen_basis_data()
+    p52 = d["P52_8"] @ arr
+    pv4 = d["PV4_8"] @ arr
+    return (float(p52[0]), float(p52[1])), tuple(float(x) for x in pv4)
+
+
+def _cholesky_upper(G: np.ndarray) -> np.ndarray:
+    return np.linalg.cholesky(G).T
+
+
+def _enumerate_shifted_a4(U: np.ndarray, shift: np.ndarray, r_max: float) -> np.ndarray:
+    """Exhaustively enumerate all integer 4-tuples n with ||U (n + shift)|| <= r_max."""
+    r2 = r_max * r_max + 1e-12
+    pts: list[tuple[int, int, int, int]] = []
+    u33 = U[3, 3]
+    for n3 in range(math.ceil(-r_max / u33 - shift[3] - 1e-12), math.floor(r_max / u33 - shift[3] + 1e-12) + 1):
+        c3 = n3 + shift[3]
+        z3 = u33 * c3
+        rem3 = r2 - z3 * z3
+        if rem3 < -1e-12:
+            continue
+        rem3 = max(rem3, 0.0)
+        s3 = math.sqrt(rem3)
+        off2, u22 = U[2, 3] * c3, U[2, 2]
+        for n2 in range(math.ceil((-s3 - off2) / u22 - shift[2] - 1e-12), math.floor((s3 - off2) / u22 - shift[2] + 1e-12) + 1):
+            c2 = n2 + shift[2]
+            z2 = off2 + u22 * c2
+            rem2 = rem3 - z2 * z2
+            if rem2 < -1e-12:
+                continue
+            rem2 = max(rem2, 0.0)
+            s2 = math.sqrt(rem2)
+            off1, u11 = U[1, 2] * c2 + U[1, 3] * c3, U[1, 1]
+            for n1 in range(math.ceil((-s2 - off1) / u11 - shift[1] - 1e-12), math.floor((s2 - off1) / u11 - shift[1] + 1e-12) + 1):
+                c1 = n1 + shift[1]
+                z1 = off1 + u11 * c1
+                rem1 = rem2 - z1 * z1
+                if rem1 < -1e-12:
+                    continue
+                rem1 = max(rem1, 0.0)
+                s1 = math.sqrt(rem1)
+                off0, u00 = U[0, 1] * c1 + U[0, 2] * c2 + U[0, 3] * c3, U[0, 0]
+                n0_min = math.ceil((-s1 - off0) / u00 - shift[0] - 1e-12)
+                n0_max = math.floor((s1 - off0) / u00 - shift[0] + 1e-12)
+                for n0 in range(n0_min, n0_max + 1):
+                    pts.append((n0, n1, n2, n3))
+    return np.array(pts, dtype=np.int64) if pts else np.zeros((0, 4), dtype=np.int64)
+
+
+def cut_and_project(
+    window: float = 1.0,
+    radius: float = 6.0,
+    only_a4: bool = False,
+    shift_v52: Sequence[float] | None = None,
+    shift_v4: Sequence[float] | None = None,
+) -> dict:
+    """Cut-and-project E8 onto the 72-degree screen V_(5,1) with spherical window |x_perp| <= window [CRY-NEW-4].
+
+    Parameters:
+        window: radius R_perp in the 6D perpendicular space V_4 + V_(5,2).
+        radius: maximum Euclidean radius in the 2D screen plane V_(5,1).
+        only_a4: if True, keep only the k=0 sublattice A4 = E8 cap V_5 (ignoring V_4 layers except origin).
+        shift_v52: optional 2-vector shift of the window center in V_(5,2).
+        shift_v4: optional 4-vector shift of the window center in V_4.
+
+    Returns dict with keys 'xy' (N x 2), 'perp52' (N x 2), 'e8_coords' (N x 8 int), 'coset' (N int in 0..4).
+    """
+    d = _screen_basis_data()
+    U_a4 = _cholesky_upper(d["G_a4"])
+    U_st = _cholesky_upper(d["G_st"])
+    M51_a4, M52_a4, MV4_st = d["M51_a4"], d["M52_a4"], d["MV4_st"]
+    B_a4_i = np.array(a4_basis(), dtype=np.int64)        # 4 x 8
+    B_st_i = np.array(a4_still_basis(), dtype=np.int64)  # 4 x 8
+    glue_root, c_st_f, c_a4_f = e8_glue_generator()
+    glue_i = np.array(glue_root, dtype=np.int64)
+    g_st_np = np.array([float(x) for x in c_st_f], dtype=np.float64)
+    g_a4_np = np.array([float(x) for x in c_a4_f], dtype=np.float64)
+
+    sv52 = np.zeros(2, dtype=np.float64) if shift_v52 is None else np.asarray(shift_v52, dtype=np.float64)
+    sv4 = np.zeros(4, dtype=np.float64) if shift_v4 is None else np.asarray(shift_v4, dtype=np.float64)
+    r_perp_sq = float(window) ** 2 + 1e-12
+    r_scr_sq = float(radius) ** 2 + 1e-12
+    r_v4_bound = float(window) + float(np.linalg.norm(sv4)) + 0.05
+
+    k_list = [0] if only_a4 else [0, 1, 2, 3, 4]
+    all_xy, all_p52, all_e8, all_cos = [], [], [], []
+    for k in k_list:
+        if only_a4:
+            y_ints_k = np.zeros((1, 4), dtype=np.int64)
+            d_v4_sq_k = np.array([float(np.sum(sv4 ** 2))], dtype=np.float64)
+        else:
+            y_ints = _enumerate_shifted_a4(U_st, k * g_st_np, r_v4_bound)
+            if len(y_ints) == 0:
+                continue
+            y_c = y_ints.astype(np.float64) + k * g_st_np[None, :]
+            y_v4 = y_c @ MV4_st.T
+            d_v4_sq = np.sum((y_v4 - sv4[None, :]) ** 2, axis=1)
+            keep_y = d_v4_sq <= r_perp_sq
+            y_ints_k = y_ints[keep_y]
+            d_v4_sq_k = d_v4_sq[keep_y]
+            if len(y_ints_k) == 0:
+                continue
+
+        max_r52 = max(math.sqrt(max(r_perp_sq - float(dsq), 0.0)) for dsq in d_v4_sq_k)
+        r_52_bound = max_r52 + float(np.linalg.norm(sv52)) + 0.05
+        r_a4_bound = math.sqrt(r_scr_sq + r_52_bound * r_52_bound)
+        z_ints = _enumerate_shifted_a4(U_a4, k * g_a4_np, r_a4_bound)
+        if len(z_ints) == 0:
+            continue
+        z_c = z_ints.astype(np.float64) + k * g_a4_np[None, :]
+        z_51 = z_c @ M51_a4.T
+        z_52 = z_c @ M52_a4.T
+        keep_z = (np.sum(z_51 ** 2, axis=1) <= r_scr_sq) & (
+            np.sum((z_52 - sv52[None, :]) ** 2, axis=1) <= r_52_bound * r_52_bound + 1e-9
+        )
+        z_ints_f = z_ints[keep_z]
+        z_51_f = z_51[keep_z]
+        z_52_f = z_52[keep_z]
+        d_52_sq_f = np.sum((z_52_f - sv52[None, :]) ** 2, axis=1)
+
+        for yi, d4sq in zip(y_ints_k, d_v4_sq_k):
+            rem_sq = r_perp_sq - float(d4sq)
+            mask = d_52_sq_f <= rem_sq
+            cnt = int(np.sum(mask))
+            if cnt > 0:
+                base_e8 = yi @ B_st_i + k * glue_i
+                e8_pts = base_e8[None, :] + z_ints_f[mask] @ B_a4_i
+                all_xy.append(z_51_f[mask])
+                all_p52.append(z_52_f[mask])
+                all_e8.append(e8_pts)
+                all_cos.extend([k] * cnt)
+
+    return {
+        "xy": np.vstack(all_xy) if all_xy else np.zeros((0, 2), dtype=np.float64),
+        "perp52": np.vstack(all_p52) if all_p52 else np.zeros((0, 2), dtype=np.float64),
+        "e8_coords": np.vstack(all_e8) if all_e8 else np.zeros((0, 8), dtype=np.int64),
+        "coset": np.array(all_cos, dtype=np.int64),
+    }
+
+
+def pisano_period(n: int) -> int:
+    """Exact period of Sigma_A4 modulo n on the torsion torus (1/n)A4 / A4 [CRY-NEW-4]."""
+    if n <= 1:
+        return 1
+    S = np.array(sigma_on_a4(), dtype=np.int64) % n
+    eye = np.eye(4, dtype=np.int64) % n
+    cur = S.copy()
+    k = 1
+    while not np.array_equal(cur, eye):
+        cur = (cur @ S) % n
+        k += 1
+        if k > n ** 4 + 1:
+            raise RuntimeError(f"Pisano period did not converge for n={n}")
+    return k

@@ -12,5 +12,6 @@ The two lines of the paper:
 
 Everything else is these two lines read storey by storey: e8 (the roots), tick (the machine),
 labels (what a root carries), hinge (counts to clock and ruler), spacetime (E10 and above),
-frame (a body as four day sums on four links), gravity (clock and ruler as a field).
+frame (a body as four day sums on four links), gravity (clock and ruler as a field),
+screen (tick eigenspaces, Sigma and Lambda, nine-cells, Pi5/round to E12 links, 5-fold quasicrystal).
 """

@@ -1,0 +1,84 @@
+run2255: 240 E8 roots under round = Pi5 o Lambda and on the 5-fold screen
+
+1. Overall census under round (240 roots):
+  causal: {'null': 82, 'space-like': 128, 'time-like': 10, 'zero': 20}
+  norms:  {-6: 10, 0: 102, 2: 60, 4: 60, 6: 2, 8: 6}
+  T:      {-3: 8, -2: 28, -1: 56, 0: 56, 1: 56, 2: 28, 3: 8}
+  cosets: {'(0, 0)': 72, '(0, 1)': 56, '(1, 0)': 56, '(1, 1)': 56}
+
+2. Radii triples (r51 on V_(5,1), r52 on V_(5,2), rv4 on V_4):
+  count= 20  r51=0.000000  r52=0.000000  rv4=1.414214  r51/r52=None  |V5|^2=0.000000
+  count= 50  r51=0.390879  r52=1.023335  rv4=0.894427  r51/r52=0.381966  |V5|^2=1.200001
+  count=100  r51=0.632456  r52=0.632456  rv4=1.095445  r51/r52=1.0  |V5|^2=0.800001
+  count= 10  r51=0.743496  r52=1.203002  rv4=0.000000  r51/r52=0.618034  |V5|^2=2.000000
+  count= 50  r51=1.023335  r52=0.390879  rv4=0.894427  r51/r52=2.618035  |V5|^2=1.200001
+  count= 10  r51=1.203002  r52=0.743496  rv4=0.000000  r51/r52=1.618034  |V5|^2=2.000000
+
+3. Gauge, lepton, quark sectors under round and on the screen:
+  Tick-frame sectors:
+    gauge_gluon_W  : n=  8  causal={'space-like': 8}  T={-1: 1, 0: 6, 1: 1}  s_perp==0:2 s_perp>0:6  r51=[0.0]
+    leptons        : n= 70  causal={'null': 40, 'time-like': 10, 'zero': 20}  T={-3: 5, -2: 10, -1: 10, 0: 20, 1: 10, 2: 10, 3: 5}  s_perp==0:70 s_perp>0:0  r51=[0.390879, 0.632456, 0.743496, 1.023335, 1.203002]
+    quarks         : n=150  causal={'null': 30, 'space-like': 120}  T={-2: 15, -1: 45, 0: 30, 1: 45, 2: 15}  s_perp==0:0 s_perp>0:150  r51=[0.390879, 0.632456, 1.023335]
+    X_12           : n= 12  causal={'null': 12}  T={-3: 3, -2: 3, 2: 3, 3: 3}  s_perp==0:0 s_perp>0:12  r51=[0.0]
+  Old-label sectors:
+    gauge_gluon_W  : n=  8  causal={'null': 4, 'space-like': 4}  T={-2: 1, -1: 3, 1: 3, 2: 1}  s_perp==0:2 s_perp>0:6  r51=[0.390879, 0.632456]
+    leptons        : n= 32  causal={'null': 18, 'space-like': 10, 'time-like': 2, 'zero': 2}  T={-3: 2, -2: 6, -1: 6, 0: 4, 1: 6, 2: 6, 3: 2}  s_perp==0:12 s_perp>0:20  r51=[0.0, 0.390879, 0.632456, 1.023335, 1.203002]
+    quarks         : n= 96  causal={'null': 30, 'space-like': 54, 'time-like': 2, 'zero': 10}  T={-3: 2, -2: 10, -1: 22, 0: 28, 1: 22, 2: 10, 3: 2}  s_perp==0:28 s_perp>0:68  r51=[0.0, 0.390879, 0.632456, 0.743496, 1.023335, 1.203002]
+    room_carrier   : n= 12  causal={'null': 2, 'space-like': 10}  T={-2: 1, -1: 4, 0: 2, 1: 4, 2: 1}  s_perp==0:2 s_perp>0:10  r51=[0.632456, 1.023335]
+    Higgs_10_6     : n= 24  causal={'null': 6, 'space-like': 16, 'zero': 2}  T={-2: 2, -1: 6, 0: 8, 1: 6, 2: 2}  s_perp==0:8 s_perp>0:16  r51=[0.0, 0.390879, 0.632456, 1.023335, 1.203002]
+    leptoquark_3_2 : n= 12  causal={'null': 4, 'space-like': 6, 'time-like': 2}  T={-3: 1, -2: 2, -1: 2, 0: 2, 1: 2, 2: 2, 3: 1}  s_perp==0:4 s_perp>0:8  r51=[0.390879, 0.632456]
+
+4. Tick-frame breakdown by kind:
+  L             : n=20  causal={'null': 20}  norms={0: 20}  T={1: 10, 2: 10}  s_perp=[0.0]  r51=[0.390879, 1.023335]
+  Lbar          : n=20  causal={'null': 20}  norms={0: 20}  T={-2: 10, -1: 10}  s_perp=[0.0]  r51=[0.390879, 1.023335]
+  Q             : n=30  causal={'space-like': 30}  norms={4: 30}  T={-1: 15, 0: 15}  s_perp=[1.632993]  r51=[0.632456]
+  Qbar          : n=30  causal={'space-like': 30}  norms={4: 30}  T={0: 15, 1: 15}  s_perp=[1.632993]  r51=[0.632456]
+  W             : n= 2  causal={'space-like': 2}  norms={6: 2}  T={-1: 1, 1: 1}  s_perp=[0.0]  r51=[0.0]
+  X             : n=12  causal={'null': 12}  norms={0: 12}  T={-3: 3, -2: 3, 2: 3, 3: 3}  s_perp=[1.632993]  r51=[0.0]
+  d^c           : n=30  causal={'space-like': 30}  norms={2: 30}  T={-1: 30}  s_perp=[1.632993]  r51=[0.390879, 1.023335]
+  dbar          : n=30  causal={'space-like': 30}  norms={2: 30}  T={1: 30}  s_perp=[1.632993]  r51=[0.390879, 1.023335]
+  e^c           : n= 5  causal={'time-like': 5}  norms={-6: 5}  T={-3: 5}  s_perp=[0.0]  r51=[0.632456]
+  ebar          : n= 5  causal={'time-like': 5}  norms={-6: 5}  T={3: 5}  s_perp=[0.0]  r51=[0.632456]
+  gluon         : n= 6  causal={'space-like': 6}  norms={8: 6}  T={0: 6}  s_perp=[2.828427]  r51=[0.0]
+  nu^c/singlet  : n=20  causal={'zero': 20}  norms={0: 20}  T={0: 20}  s_perp=[0.0]  r51=[0.743496, 1.203002]
+  u^c           : n=15  causal={'null': 15}  norms={0: 15}  T={2: 15}  s_perp=[1.632993]  r51=[0.632456]
+  ubar(u)       : n=15  causal={'null': 15}  norms={0: 15}  T={-2: 15}  s_perp=[1.632993]  r51=[0.632456]
+
+5. Tick-frame breakdown by charge:
+  Q=-1   : n=16  causal={'null': 10, 'space-like': 1, 'time-like': 5}  T={-1: 1, 1: 10, 3: 5}  s_perp=[0.0]  r51=[0.0, 0.390879, 0.632456, 1.023335]
+  Q=-1/3 : n=48  causal={'null': 3, 'space-like': 45}  T={-1: 15, 1: 30, 3: 3}  s_perp=[1.632993]  r51=[0.0, 0.390879, 0.632456, 1.023335]
+  Q=-2/3 : n=30  causal={'null': 15, 'space-like': 15}  T={0: 15, 2: 15}  s_perp=[1.632993]  r51=[0.632456]
+  Q=-4/3 : n= 3  causal={'null': 3}  T={2: 3}  s_perp=[1.632993]  r51=[0.0]
+  Q=0    : n=46  causal={'null': 20, 'space-like': 6, 'zero': 20}  T={-2: 10, 0: 26, 2: 10}  s_perp=[0.0, 2.828427]  r51=[0.0, 0.390879, 0.743496, 1.023335, 1.203002]
+  Q=1    : n=16  causal={'null': 10, 'space-like': 1, 'time-like': 5}  T={-3: 5, -1: 10, 1: 1}  s_perp=[0.0]  r51=[0.0, 0.390879, 0.632456, 1.023335]
+  Q=1/3  : n=48  causal={'null': 3, 'space-like': 45}  T={-3: 3, -1: 30, 1: 15}  s_perp=[1.632993]  r51=[0.0, 0.390879, 0.632456, 1.023335]
+  Q=2/3  : n=30  causal={'null': 15, 'space-like': 15}  T={-2: 15, 0: 15}  s_perp=[1.632993]  r51=[0.632456]
+  Q=4/3  : n= 3  causal={'null': 3}  T={-2: 3}  s_perp=[1.632993]  r51=[0.0]
+
+6. Tick-frame breakdown by generation family:
+  None    : n= 20  causal={'null': 12, 'space-like': 8}  T={-3: 3, -2: 3, -1: 1, 0: 6, 1: 1, 2: 3, 3: 3}  s_perp=[0.0, 1.632993, 2.828427]  r51=[0.0]  r52=[0.0]
+  tag_1   : n=100  causal={'null': 30, 'space-like': 60, 'time-like': 10}  T={-3: 5, -2: 15, -1: 15, 0: 30, 1: 15, 2: 15, 3: 5}  s_perp=[0.0, 1.632993]  r51=[0.632456]  r52=[0.632456]
+  tag_2   : n=100  causal={'null': 40, 'space-like': 60}  T={-2: 10, -1: 40, 1: 40, 2: 10}  s_perp=[0.0, 1.632993]  r51=[0.390879, 1.023335]  r52=[0.390879, 1.023335]
+  tag_r   : n= 20  causal={'zero': 20}  T={0: 20}  s_perp=[0.0]  r51=[0.743496, 1.203002]  r52=[0.743496, 1.203002]
+
+7. Old-label breakdown by generation:
+  gen=-1 : n= 16  causal={'null': 6, 'space-like': 7, 'time-like': 1, 'zero': 2}  T={-3: 2, -2: 4, -1: 4, 0: 4, 1: 2}  s_perp=[0.0, 1.632993]  r51=[0.0, 0.390879, 0.632456, 0.743496, 1.023335, 1.203002]
+  gen=-2 : n= 16  causal={'null': 6, 'space-like': 9, 'zero': 1}  T={-2: 2, -1: 4, 0: 4, 1: 4, 2: 2}  s_perp=[0.0, 1.632993, 2.828427]  r51=[0.0, 0.390879, 0.632456, 0.743496, 1.023335]
+  gen=-3 : n= 16  causal={'null': 6, 'space-like': 9, 'zero': 1}  T={-2: 2, -1: 4, 0: 4, 1: 4, 2: 2}  s_perp=[0.0, 1.632993, 2.828427]  r51=[0.0, 0.390879, 0.632456, 0.743496, 1.023335]
+  gen=-4 : n= 16  causal={'null': 6, 'space-like': 7, 'time-like': 1, 'zero': 2}  T={-1: 2, 0: 4, 1: 4, 2: 4, 3: 2}  s_perp=[0.0, 1.632993]  r51=[0.0, 0.390879, 0.632456, 0.743496, 1.023335, 1.203002]
+  gen=1  : n= 16  causal={'null': 6, 'space-like': 7, 'time-like': 1, 'zero': 2}  T={-1: 2, 0: 4, 1: 4, 2: 4, 3: 2}  s_perp=[0.0, 1.632993]  r51=[0.0, 0.390879, 0.632456, 0.743496, 1.023335, 1.203002]
+  gen=2  : n= 16  causal={'null': 6, 'space-like': 9, 'zero': 1}  T={-2: 2, -1: 4, 0: 4, 1: 4, 2: 2}  s_perp=[0.0, 1.632993, 2.828427]  r51=[0.0, 0.390879, 0.632456, 0.743496, 1.023335]
+  gen=3  : n= 16  causal={'null': 6, 'space-like': 9, 'zero': 1}  T={-2: 2, -1: 4, 0: 4, 1: 4, 2: 2}  s_perp=[0.0, 1.632993, 2.828427]  r51=[0.0, 0.390879, 0.632456, 0.743496, 1.023335]
+  gen=4  : n= 16  causal={'null': 6, 'space-like': 7, 'time-like': 1, 'zero': 2}  T={-3: 2, -2: 4, -1: 4, 0: 4, 1: 2}  s_perp=[0.0, 1.632993]  r51=[0.0, 0.390879, 0.632456, 0.743496, 1.023335, 1.203002]
+  gen=None: n=112  causal={'null': 34, 'space-like': 64, 'time-like': 6, 'zero': 8}  T={-3: 4, -2: 12, -1: 28, 0: 24, 1: 28, 2: 12, 3: 4}  s_perp=[0.0, 1.632993, 2.828427]  r51=[0.0, 0.390879, 0.632456, 0.743496, 1.023335, 1.203002]
+
+8. Null and zero roots under round:
+  null (n=82): tick={'Lbar': 20, 'ubar(u)': 15, 'X': 12, 'L': 20, 'u^c': 15}, old={'room_carrier': 2, 'nu^c': 2, 'e^c': 3, 'u': 5, 'd': 3, 'other_triplet_or_10_6': 18, 'd^c': 3, 'e': 3, '-nu': 1, 'Higgs_10_6': 6, '-e': 3, '-u^c': 4, '-u': 5, 'gluon': 2, '-d^c': 3, 'leptoquark_3_2': 4, 'W_boson': 2, '-d': 3, '-e^c': 3, '-nu^c': 2, 'u^c': 4, 'nu': 1}
+  zero (n=20): tick={'nu^c/singlet': 20}, old={'u^c': 1, 'Higgs_10_6': 2, 'nu': 1, '-d^c': 1, 'other_triplet_or_10_6': 6, '-d': 2, '-u': 1, 'd': 2, 'u': 1, 'd^c': 1, '-nu': 1, '-u^c': 1}
+
+9. The five chi roots:
+  chi_1: round=[-1, -1, -1, 0] norm=-6 (time-like) T=-3 space=['-1/2', '-1/2', '1/2'] coset=[0, 0] | r51=0.632456@306.0deg r52=0.632456@342.0deg rv4=1.095445 | tick=(e^c, Q=1, gen=('1', 3, -1)) | old=(u, gen=4)
+  chi_2: round=[-1, -1, -1, 0] norm=-6 (time-like) T=-3 space=['-1/2', '-1/2', '1/2'] coset=[0, 0] | r51=0.632456@18.0deg r52=0.632456@126.0deg rv4=1.095445 | tick=(e^c, Q=1, gen=('1', 4, -1)) | old=(other_triplet_or_10_6, gen=None)
+  chi_3: round=[-1, -1, -1, 0] norm=-6 (time-like) T=-3 space=['-1/2', '-1/2', '1/2'] coset=[0, 0] | r51=0.632456@90.0deg r52=0.632456@270.0deg rv4=1.095445 | tick=(e^c, Q=1, gen=('1', 0, -1)) | old=(-e, gen=-1)
+  chi_4: round=[-1, -1, -1, 0] norm=-6 (time-like) T=-3 space=['-1/2', '-1/2', '1/2'] coset=[0, 0] | r51=0.632456@162.0deg r52=0.632456@54.0deg rv4=1.095445 | tick=(e^c, Q=1, gen=('1', 1, -1)) | old=(other_triplet_or_10_6, gen=None)
+  chi_5: round=[-1, -1, -1, 0] norm=-6 (time-like) T=-3 space=['-1/2', '-1/2', '1/2'] coset=[0, 0] | r51=0.632456@234.0deg r52=0.632456@198.0deg rv4=1.095445 | tick=(e^c, Q=1, gen=('1', 2, -1)) | old=(leptoquark_3_2, gen=None)

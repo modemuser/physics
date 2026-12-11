@@ -1,7 +1,7 @@
 # How this was made
 
-The [README](https://github.com/modemuser/physics#how-this-was-made) says it in two paragraphs. This is the longer version, for anyone who wants to know how one person with a
-day job came to write papers on particles, spacetime, gravity and the quantum in five weeks, and why the result is
+The [README](https://github.com/modemuser/physics#how-this-was-made) says it in two paragraphs. This is the longer version, for anyone who wants to know how one person, not a
+physicist, came to write papers on particles, spacetime, gravity and the quantum in five weeks, and why the result is
 built the way it is.
 
 ## The spark

@@ -298,6 +298,34 @@ def _make_defaults() -> dict[str, Setting]:
                 "info.consistency_table",
             ),
         ),
+        Setting(
+            name="boltzmann_day_period",
+            value=30,
+            meaning="Tick day period N = 30 used to sum discrete null-link walk constructions",
+            kind="put in",
+            used_by=("boltzmann.link_walk_counts", "boltzmann.jaynes_1s_comparison"),
+        ),
+        Setting(
+            name="boltzmann_measure",
+            value="uniform",
+            meaning="Prior site measure for Jaynes max-entropy atom: 'uniform', 'walk_day_fwd', 'walk_day_sym', 'walk_30_fwd', or 'walk_30_sym'",
+            kind="interpretation",
+            used_by=("boltzmann.jaynes_1s_comparison",),
+        ),
+        Setting(
+            name="jaynes_1s_target",
+            value="matched_1s",
+            meaning="Target <r> for Jaynes 1s distribution: 'matched_1s' (<r> of net 1s) or 'bohr_ruler' (3/2 a_B)",
+            kind="put in",
+            used_by=("boltzmann.jaynes_1s_comparison",),
+        ),
+        Setting(
+            name="jaynes_2p_constraint",
+            value="angular_momentum",
+            meaning="Second constraint candidate tested for 2p states: 'angular_momentum', 'quadrupole', 'dipole', 'screen_phase', or 'tick_sense'",
+            kind="interpretation",
+            used_by=("boltzmann.jaynes_2p_candidates",),
+        ),
     ]
     for e in entries:
         assert e.kind in _VALID_KINDS, e

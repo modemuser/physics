@@ -16,5 +16,6 @@ frame (a body as four day sums on four links), gravity (clock and ruler as a fie
 config (givens, put-ins, interpretations), screen (tick eigenspaces, Sigma/Lambda/D, nine-cells, two-way Pi5 split/lift, fibres, 5-fold quasicrystal),
 info (Shannon entropy in bits, Jaynes max-entropy, gravity base layer, electric BitStream modes, exchange-rate consistency),
 pipeline (Machine E8 -> BitStream -> Modem E9 -> View E12, CPT flips, ViewRecognizer), atom (NIST shells and BCC net atom),
-hydrogen (minimal viable hydrogen top-down carry-down audit, proton colour singlets, and lens/tick scale ratios).
+hydrogen (minimal viable hydrogen top-down carry-down audit, proton colour singlets, and lens/tick scale ratios),
+boltzmann (link-walk construction ensembles, Shannon/Jaynes weights, 4-coset modem audit, and 2p candidate constraints).
 """

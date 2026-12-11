@@ -149,13 +149,13 @@ def mask_allowlisted(rel, txt):
     # 3b. The gate that refuses to track the private companion names its files (since 9 Dec)
     if rel in (".github/workflows/ci.yml", "tools/check.sh", "tools/hooks/pre-push", "tools/install_hooks.sh"):
         txt = re.sub(r"\bCLA" + r"UDE\.local\.md\b", lambda m: " " * len(m.group(0)), txt)
-    # 4. The exact thanks sentence: in the papers (THANKS_FILES) and in "## How this was made" of README.md
+    # 4. The exact thanks sentence in the papers (THANKS_FILES); the two names anywhere in "## How this was made" of README.md
     if rel in THANKS_FILES:
         txt = THANKS_SENTENCE_RE.sub(lambda m: " " * len(m.group(0)), txt)
-    elif rel == "README.md":
+    elif rel in ("README.md", "site/README.md"):   # the site carries a copy
         m = re.search(r"(?ms)^## How this was made\b.*?(?=^## |\Z)", txt)
         if m:
-            sec_masked = THANKS_SENTENCE_RE.sub(lambda mm: " " * len(mm.group(0)), m.group(0))
+            sec_masked = re.sub(r"\b(?:Cla" + "ude|Gem" + "ini)\b", lambda mm: " " * len(mm.group(0)), m.group(0))   # the two names, in this section only
             txt = txt[:m.start()] + sec_masked + txt[m.end():]
     return txt
 

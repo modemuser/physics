@@ -14,6 +14,11 @@ import math
 
 from .. import atom, config
 
+SLOW: list = [
+    'test_config_cascade_moves_net_atom_and_score',
+    'test_gap_entropic_predictions_measure_lattice_core',
+]
+
 
 # ------------------------------------------------------------------------------------------------ data
 
@@ -71,24 +76,10 @@ def test_net_atom_core_deepens_the_ground_by_half():
     assert abs(_net()[0][0] - 1.5013) < 2e-3, _net()[0]
 
 
-# ------------------------------------------------------------------------------------------------ holds (entropic potential via info.py & config.py)
-
-def test_entropic_predictions_scored_for_A01_A02_A04_A05():
-    """Moved up from known gaps: A-01, A-02, A-04, A-05 now get entropic-potential predictions from info.py.
-
-    They still sit many NIST standard deviations away from experiment (reported honestly, not tuned).
-    """
-    rows = {r[0]: r for r in atom.score()}
-    for tid in ('A-01', 'A-02', 'A-04', 'A-05'):
-        _, _, x, s, p, pull = rows[tid]
-        assert p is not None and math.isfinite(p)
-        assert pull is not None and math.isfinite(pull)
-        assert abs(pull) > 1e5, (tid, p, pull)
-    assert rows['A-01'][4] < 0.25 and rows['A-02'][4] < rows['A-01'][4]
-
+# ------------------------------------------------------------------------------------------------ holds (config cascade, slow)
 
 def test_config_cascade_moves_net_atom_and_score():
-    """Changing eps or net_potential in config cascades cleanly through info.py and atom.score()."""
+    """Changing eps or net_potential in config cascades cleanly through info.py and atom.score() (SLOW)."""
     base_a01 = atom.score()[0][4]
     with config.override(eps=0.5):
         half_a01 = atom.score()[0][4]
@@ -103,9 +94,23 @@ def test_config_cascade_moves_net_atom_and_score():
 
 # ------------------------------------------------------------------------------------------------ known gaps
 
+def test_gap_entropic_predictions_measure_lattice_core():
+    """A-01, A-02, A-04, A-05 remain known gaps: predictions come from put-in K(r) * (6/5) eps at a_B ~ 2.6 sites.
+
+    The 1e5..1e10 sigma pulls measure the discrete BCC lattice core, not hydrogen (SLOW).
+    """
+    rows = {r[0]: r for r in atom.score()}
+    for tid in ('A-01', 'A-02', 'A-04', 'A-05'):
+        _, _, x, s, p, pull = rows[tid]
+        assert p is not None and math.isfinite(p)
+        assert pull is not None and math.isfinite(pull)
+        assert abs(pull) > 1e5, (tid, p, pull)
+    assert rows['A-01'][4] < 0.25 and rows['A-02'][4] < rows['A-01'][4]
+
+
 def test_gap_remaining_open_targets():
-    """Three targets remain open without predictions: A-03 (fine structure), A-06 (deuterium), A-07 (eV scale)."""
-    open_ = [r[0] for r in atom.score() if r[4] is None]
+    """Three targets still have no prediction function at all: A-03 (fine structure), A-06 (deuterium), A-07 (eV scale)."""
+    open_ = [t.id for t in atom.TARGETS if t.predict is None]
     assert open_ == ['A-03', 'A-06', 'A-07'], open_
 
 

@@ -497,3 +497,128 @@ def consistency_table(
         },
     ]
     return rows
+
+
+# ---- 5. Base layer: (alpha, omega) at every place and local bit price eps_loc -----------------
+
+def base_shares(
+    r: Sequence[float] | np.ndarray | float | None = None,
+    K_val: Sequence[float] | np.ndarray | float | None = None,
+    profile: str | None = None,
+    source_strength: float | None = None,
+) -> tuple:
+    """Return (alpha, omega) with alpha + omega = 1 from config.get('base_field').
+
+    Profiles:
+      - 'flat': uniform (alpha, omega) from base_field.
+      - 'harmonic_continuum': u = source_strength / (2 * r), alpha = (1 - u)/2, omega = (1 + u)/2.
+      - 'harmonic_bcc': u = source_strength * K_val on the BCC net.
+    """
+    bf = config.get("base_field")
+    prof = str(bf.get("profile", "flat")) if profile is None else str(profile)
+    if prof == "flat":
+        alpha = float(bf["alpha"])
+        omega = float(bf["omega"])
+        if abs(alpha + omega - 1.0) > 1e-12:
+            raise ValueError(f"base_field requires alpha + omega = 1, got {alpha} + {omega}")
+        if r is not None:
+            r_arr = np.asarray(r, dtype=np.float64)
+            return np.full_like(r_arr, alpha), np.full_like(r_arr, omega)
+        if K_val is not None:
+            k_arr = np.asarray(K_val, dtype=np.float64)
+            return np.full_like(k_arr, alpha), np.full_like(k_arr, omega)
+        return alpha, omega
+
+    q = float(bf.get("source_strength", 0.2)) if source_strength is None else float(source_strength)
+    if prof == "harmonic_continuum":
+        if r is None:
+            raise ValueError("harmonic_continuum profile requires radial distance r")
+        r_arr = np.asarray(r, dtype=np.float64)
+        u = q / (2.0 * r_arr)
+    elif prof == "harmonic_bcc":
+        if K_val is None:
+            raise ValueError("harmonic_bcc profile requires kernel values K_val")
+        u = q * np.asarray(K_val, dtype=np.float64)
+    else:
+        raise ValueError(f"Unknown base_field profile: {prof!r}")
+
+    if np.any(np.abs(u) >= 1.0):
+        raise ValueError("Base-layer excess |u| must remain < 1 (outside horizon alpha = 0)")
+    alpha = 0.5 * (1.0 - u)
+    omega = 0.5 * (1.0 + u)
+    if np.ndim(alpha) == 0:
+        return float(alpha), float(omega)
+    return alpha, omega
+
+
+def base_clock(
+    r: Sequence[float] | np.ndarray | float | None = None,
+    K_val: Sequence[float] | np.ndarray | float | None = None,
+    profile: str | None = None,
+    source_strength: float | None = None,
+):
+    """Clock rate N = alpha / omega of the base-layer field (identical to hinge.clock / gravity.clock)."""
+    alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
+    return alpha / omega
+
+
+def local_eps(
+    r: Sequence[float] | np.ndarray | float | None = None,
+    K_val: Sequence[float] | np.ndarray | float | None = None,
+    eps: float | None = None,
+    profile: str | None = None,
+    source_strength: float | None = None,
+):
+    """Local price of a bit eps_loc = eps * (omega / alpha) = eps / N from the base-layer field."""
+    rate = float(config.get("eps")) if eps is None else float(eps)
+    alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
+    return rate * (omega / alpha)
+
+
+def base_layer_potential(
+    r: Sequence[float] | np.ndarray | float | None = None,
+    K_val: Sequence[float] | np.ndarray | float | None = None,
+    particle: str = "electron",
+    eps: float | None = None,
+    profile: str | None = None,
+    source_strength: float | None = None,
+) -> dict:
+    """Gradient potential from the local bit price eps_loc(r) = eps * omega(r) / alpha(r).
+
+    At a particle with unknown phase entropy H_p bits ('electron': log2(5), 'proton': log2(5),
+    'neutrino': log2(20), 'W': 0.0):
+      - delta_eps_loc = eps_loc - eps = eps * 2 u / (1 - u)
+      - V_free = -H_p * delta_eps_loc  (entropic free energy F(r) - F(inf), attractive -1/r for u > 0)
+      - V_write = +H_p * delta_eps_loc (direct bit-writing energy, repulsive +1/r for u > 0)
+      - V_gravity_unit = N - 1 = -2 u / (1 + u) (gravity.py clock potential for unit mass).
+    """
+    rate = float(config.get("eps")) if eps is None else float(eps)
+    alpha, omega = base_shares(r=r, K_val=K_val, profile=profile, source_strength=source_strength)
+    u = omega - alpha
+    N = alpha / omega
+    eps_loc = rate * (omega / alpha)
+    delta_eps = eps_loc - rate
+
+    if particle in ("electron", "proton"):
+        h_bits = math.log2(len(particle_phases(particle)["phases"]))
+    elif particle == "neutrino":
+        h_bits = math.log2(len(particle_phases("neutrino")["phases"]))
+    elif particle == "W":
+        h_bits = 0.0
+    else:
+        raise ValueError(f"Unknown particle for base_layer_potential: {particle!r}")
+
+    return {
+        "particle": particle,
+        "eps": rate,
+        "H_bits": h_bits,
+        "alpha": alpha,
+        "omega": omega,
+        "u": u,
+        "N": N,
+        "eps_loc": eps_loc,
+        "delta_eps_loc": delta_eps,
+        "V_free": -h_bits * delta_eps,
+        "V_write": h_bits * delta_eps,
+        "V_gravity_unit": N - 1.0,
+    }

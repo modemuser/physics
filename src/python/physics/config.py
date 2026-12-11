@@ -45,6 +45,8 @@ def _make_defaults() -> dict[str, Setting]:
                 "info.entropic_potential_on_kernel",
                 "info.entropic_force_radial",
                 "info.consistency_table",
+                "info.local_eps",
+                "info.base_layer_potential",
                 "atom.net_atom",
                 "atom.score",
             ),
@@ -94,7 +96,7 @@ def _make_defaults() -> dict[str, Setting]:
         Setting(
             name="net_potential",
             value="kernel",
-            meaning="Potential switch in atom.net_atom: 'kernel' (-g K(r)) or 'entropic' (-eps H(r) from info.py)",
+            meaning="Potential switch in atom.net_atom: 'kernel' (-g K(r)), 'entropic' (-eps H(r)), or 'base_layer' (-H_e (eps_loc - eps))",
             kind="put in",
             used_by=("atom.net_atom", "atom.net_atom_raw"),
         ),
@@ -204,6 +206,24 @@ def _make_defaults() -> dict[str, Setting]:
             meaning="Jaynes constraint for joint electron-proton phases: 'e8_inner_K', 'phase_only_K', or 'local_fibre'",
             kind="interpretation",
             used_by=("info.joint_phase_entropy", "info.entropic_potential_on_kernel", "atom.net_atom", "atom.score"),
+        ),
+        Setting(
+            name="base_field",
+            value={
+                "profile": "flat",
+                "alpha": 0.5,
+                "omega": 0.5,
+                "source_strength": 0.2,
+            },
+            meaning="Base-layer shares (alpha, omega) with alpha + omega = 1 at every place ('flat', 'harmonic_continuum' u=M/(2r), or 'harmonic_bcc' u=q*K(r))",
+            kind="interpretation",
+            used_by=(
+                "info.base_shares",
+                "info.base_clock",
+                "info.local_eps",
+                "info.base_layer_potential",
+                "atom.net_atom",
+            ),
         ),
     ]
     for e in entries:

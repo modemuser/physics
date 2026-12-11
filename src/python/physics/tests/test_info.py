@@ -6,7 +6,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from .. import atom, config, info, screen
+from .. import atom, config, gravity, info, screen
 
 
 SLOW: list = []
@@ -117,3 +117,40 @@ def test_CRY_NEW_16_exchange_rate_consistency_audit():
     assert tbl["WAL-013/Hinge"]["serves_single_eps"] is True
     assert tbl["H-028"]["serves_single_eps"] is False
     assert tbl["WAL-015/CRY-870"]["serves_single_eps"] is False
+
+
+def test_CRY_NEW_17_base_layer_field_and_gradient():
+    """Base-layer field (alpha, omega) satisfies alpha+omega=1, matches gravity.clock, and yields 1/r eps_loc gradient."""
+    # Flat default
+    a0, o0 = info.base_shares()
+    assert abs(a0 + o0 - 1.0) < 1e-13 and abs(info.base_clock() - 1.0) < 1e-13
+    assert abs(info.local_eps() - config.get("eps")) < 1e-13
+
+    # Config cascade on flat base_field and eps
+    with config.override(eps=2.5, base_field={"profile": "flat", "alpha": 0.75, "omega": 0.25, "source_strength": 0.2}):
+        assert abs(info.base_clock() - 3.0) < 1e-12
+        assert abs(info.local_eps() - (2.5 / 3.0)) < 1e-12
+
+    # Continuum harmonic comparison against gravity.clock
+    rs = np.array([6.0, 8.0, 10.0, 14.0, 20.0, 28.0])
+    M = 0.2
+    for r in rs:
+        n_info = info.base_clock(r=float(r), profile="harmonic_continuum", source_strength=M)
+        n_grav = float(gravity.clock(Fraction(1, 5), Fraction(int(r))))
+        assert abs(n_info - n_grav) < 1e-13
+        assert abs(info.local_eps(r=float(r), eps=1.0, profile="harmonic_continuum", source_strength=M) - 1.0 / n_info) < 1e-13
+
+    # Radial 1/r scaling for both continuum and BCC harmonic base layer
+    pot_cont = info.base_layer_potential(r=rs, particle="electron", eps=1.0, profile="harmonic_continuum", source_strength=M)
+    slope_eps_c, _ = np.polyfit(np.log(rs), np.log(pot_cont["delta_eps_loc"]), 1)
+    assert -1.02 < slope_eps_c < -0.98
+    assert np.all(pot_cont["V_free"] < 0.0) and np.all(pot_cont["V_write"] > 0.0)
+    assert np.all(np.abs(pot_cont["V_free"]) / pot_cont["H_bits"] > np.abs(pot_cont["V_gravity_unit"]))
+
+    ks = 1.0 / (math.pi * rs)
+    pot_bcc = info.base_layer_potential(K_val=ks, particle="electron", eps=1.0, profile="harmonic_bcc", source_strength=0.2)
+    slope_v_b, _ = np.polyfit(np.log(rs), np.log(-pot_bcc["V_free"]), 1)
+    assert -1.02 < slope_v_b < -0.98
+
+    pot_nu = info.base_layer_potential(K_val=ks, particle="neutrino", eps=1.0, profile="harmonic_bcc", source_strength=0.2)
+    assert abs(float(pot_nu["V_free"][0] / pot_bcc["V_free"][0]) - math.log2(20.0) / math.log2(5.0)) < 1e-12

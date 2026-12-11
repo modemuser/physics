@@ -143,6 +143,7 @@ def _solve_net_atom(
     eps: float,
     constraint: str,
     Z: int,
+    source_strength: float = 0.2,
 ) -> tuple[tuple[tuple[float, int], ...], float]:
     """Cached raw eigensolver on the L x L x L BCC net; returns (grouped_levels, g_eff)."""
     from scipy.sparse.linalg import LinearOperator, eigsh
@@ -163,8 +164,18 @@ def _solve_net_atom(
         res = info.joint_phase_entropy(Kv, Z=Z, constraint=constraint, eps=eps)
         V = res["V_eff"]
         g_eff = float(res["leading_g_eff"])
+    elif potential == "base_layer":
+        res = info.base_layer_potential(
+            K_val=Kv,
+            particle="electron",
+            eps=eps,
+            profile="harmonic_bcc",
+            source_strength=float(Z) * source_strength,
+        )
+        V = res["V_free"]
+        g_eff = 2.0 * float(res["H_bits"]) * eps * float(Z) * source_strength
     else:
-        raise ValueError(f"Unknown net_potential: {potential!r} (expected 'kernel' or 'entropic')")
+        raise ValueError(f"Unknown net_potential: {potential!r} (expected 'kernel', 'entropic', or 'base_layer')")
 
     q = 2 * np.pi * np.fft.fftfreq(L)
     qh = 2 * np.pi * np.fft.rfftfreq(L)
@@ -195,13 +206,14 @@ def _resolve_net_params(
     k: int | None,
     g: float | None,
     potential: str | None,
-) -> tuple[int, float, int, str, float, float, str]:
+) -> tuple[int, float, int, str, float, float, str, float]:
     L_val = int(config.get("net_box_L")) if L is None else int(L)
     m_val = float(config.get("mass_angle")) if m is None else float(m)
     k_val = int(config.get("net_levels_k")) if k is None else int(k)
     pot = str(config.get("net_potential")) if potential is None else str(potential)
     eps = float(config.get("eps"))
     constraint = str(config.get("entropic_constraint"))
+    src_strength = float(config.get("base_field").get("source_strength", 0.2))
     if g is not None:
         g_val = float(g)
     elif a_B is not None:
@@ -210,7 +222,7 @@ def _resolve_net_params(
         g_val = float(config.get("g"))
     else:
         g_val = math.pi / (math.tan(m_val) * float(config.get("a_B")))
-    return L_val, m_val, k_val, pot, g_val, eps, constraint
+    return L_val, m_val, k_val, pot, g_val, eps, constraint, src_strength
 
 
 def net_atom_raw(
@@ -223,8 +235,8 @@ def net_atom_raw(
     Z: int = 1,
 ) -> list[tuple[float, int]]:
     """Unnormalized lowest energy levels [(E, multiplicity)] on the BCC net (reading defaults from config)."""
-    L_val, m_val, k_val, pot, g_val, eps, constraint = _resolve_net_params(L, a_B, m, k, g, potential)
-    levels, _ = _solve_net_atom(L_val, m_val, k_val, pot, g_val, eps, constraint, int(Z))
+    L_val, m_val, k_val, pot, g_val, eps, constraint, src_strength = _resolve_net_params(L, a_B, m, k, g, potential)
+    levels, _ = _solve_net_atom(L_val, m_val, k_val, pot, g_val, eps, constraint, int(Z), src_strength)
     return list(levels)
 
 
@@ -240,11 +252,11 @@ def net_atom(
     """The lowest levels of a walker of mass angle m bound to the origin on the BCC sites of a periodic box of side L.
 
     Potential switches via `config.get('net_potential')` (or `potential`): 'kernel' uses -g K(r) (run 1933, CRY-1569),
-    'entropic' uses -eps H(r) from `info.entropic_potential_on_kernel`. Returns [(E / E1c, multiplicity)] in order,
-    E1c = -tan(m) (g_eff / pi)^2 / 2.
+    'entropic' uses -eps H(r), 'base_layer' uses -H_e (eps_loc - eps) from `info.base_layer_potential`.
+    Returns [(E / E1c, multiplicity)] in order, E1c = -tan(m) (g_eff / pi)^2 / 2.
     """
-    L_val, m_val, k_val, pot, g_val, eps, constraint = _resolve_net_params(L, a_B, m, k, g, potential)
-    levels, g_eff = _solve_net_atom(L_val, m_val, k_val, pot, g_val, eps, constraint, int(Z))
+    L_val, m_val, k_val, pot, g_val, eps, constraint, src_strength = _resolve_net_params(L, a_B, m, k, g, potential)
+    levels, g_eff = _solve_net_atom(L_val, m_val, k_val, pot, g_val, eps, constraint, int(Z), src_strength)
     E1c = -math.tan(m_val) * (g_eff / math.pi) ** 2 / 2.0 if g_eff > 0.0 else -1.0
     return [(float(e / E1c), c) for e, c in levels]
 

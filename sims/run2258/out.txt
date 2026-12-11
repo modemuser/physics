@@ -1,0 +1,20 @@
+run2258: Base-layer (alpha, omega) field and eps_loc = eps * omega / alpha gradient
+
+1. Exact match to gravity.clock(M, rho): max |N_info - N_grav| = 1.11e-16
+
+2. Radial scaling (r >= 8, eps = 1.0):
+  Continuum u=M/(2r) (M=0.2): delta_eps_loc slope=-1.0069  pref=0.20525 (asymp 0.2)
+    V_free = -H_e (eps_loc - eps): slope=-1.0069  pref=0.47658 (asymp 0.46439)
+  BCC u=q*K(r) (q=0.2, u(0)=0.139321): delta_eps_loc slope=-0.99841  V_free slope=-0.99841  g_eff=0.928771
+    r=4 comparison: V_free=-0.073021 vs H_e*(N-1)=-0.070794
+
+3. Universality across particles (BCC q=0.2, nu/e = 1.861353):
+  electron  : H=2.321928 bits  V_free(4)=-0.073021  V_write(4)=0.073021
+  proton    : H=2.321928 bits  V_free(4)=-0.073021  V_write(4)=0.073021
+  neutrino  : H=4.321928 bits  V_free(4)=-0.135917  V_write(4)=0.135917
+  W         : H=0.000000 bits  V_free(4)=-0.000000  V_write(4)=0.000000
+
+4. atom.net_atom at L=64:
+  kernel     (E/E1c): [(1.5014, 1), (0.3357, 1), (0.2416, 3), (0.1453, 1), (0.1253, 2)]
+  base_layer (E/E1c): [(3.0121, 1), (0.4701, 1), (0.2547, 3), (0.2018, 1), (0.1307, 2)]
+  base_layer (raw E): [(-0.131632, 1), (-0.020545, 1), (-0.011129, 3), (-0.00882, 1), (-0.005714, 2)]

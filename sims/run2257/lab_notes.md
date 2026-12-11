@@ -34,9 +34,10 @@ Earlier records:
 1. **Config inventory:** `19` entries in `physics.config.SETTINGS` (`2` `given`, `11` `put in`, `6` `interpretation`).
 
 2. **Entropic potential `V_eff(r) = -eps H_tot(r)` and force `F(r) = eps dH/dr` (`eps = 1.0`):**
-   - `local_fibre`: `g_eff / eps = 0.0`, `V_eff(4, 10, 20) = [0.0, 0.0, 0.0]` (`F = 0`).
-   - `phase_only_K`: `g_eff / eps = 0.0`, `log-log slope (r >= 8) = -1.99114` (`1/r^2`), `V_eff(4, 10, 20) = [-0.000336, -5.6e-05, -1.4e-05]`, `F(10) = 1.1e-05`.
+   - `local_fibre` (counting phases alone, no `K(r)`): `0.0` (`F = 0`).
+   - `phase_only_K` (phase overlap `<s_e, s_p> K(r)`): `g_eff / eps = 0.0`, `log-log slope (r >= 8) = -1.99114` (`1/r^2`), `V_eff(4, 10, 20) = [-0.000336, -5.6e-05, -1.4e-05]`, `F(10) = 1.1e-05`.
    - `e8_inner_K`: `g_eff / eps = 1.200` (`6/5`), `log-log slope (r >= 8) = -0.99508` (`1/r`), `V_eff(4, 10, 20) = [-0.09322, -0.038071, -0.019096]`, `F(10) = 0.003835`.
+   - Plainly: counting phases alone gave **zero** (`local_fibre`) or **$1/r^2$** (`phase_only_K`); the **$1/r$ law came from `K(r)`, put in** (multiplied by `6/5 eps`).
 
 3. **`atom.net_atom` switch at `L = 64` (`m = pi/4`):**
    - `kernel` (`E/E1c`): `[(1.5014, 1), (0.3357, 1), (0.2416, 3), (0.1453, 1), (0.1253, 2)]`.
@@ -65,6 +66,8 @@ Earlier records:
 - **P3 (Exchange-rate consistency audit): Confirmed.**
 
 ## Limits
+- Counting phases alone gave `0` (`local_fibre`) or `1/r^2` (`phase_only_K`); the `1/r` potential in `e8_inner_K` came from the net's Green function `K(r)` put in, times `(6/5) eps`.
+- At `eps = 1.0`, the resulting Bohr radius is `a_B = pi / (6/5) = 2.618` (~2.6 lattice sites across), so the `1.5e6` to `2.8e10 sigma` pulls on `A-01, A-02, A-04, A-05` measure the discrete BCC lattice core, not hydrogen. Those four targets therefore remain **known gaps**.
 - `eps = k_B T ln 2` is taken as given (`config.py`); `L = 64` finite-box truncation limits small-`eps` continuum convergence (`eps <= 0.5` unbinds excited shells).
 - No spin-orbit term (`A-03`), nuclear reduced mass (`A-06`), or absolute eV scale (`A-07`) is included yet in `net_atom`.
 

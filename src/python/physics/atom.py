@@ -58,7 +58,7 @@ def nist_levels(spectrum: str = 'H I') -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     with open(path, encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
-            conf = r['Configuration'] or (r['Term'] if r['Term'] == 'Limit' else '')
+            conf = 'Limit' if r['Term'] == 'Limit' else r['Configuration']  # many-electron spectra name the limit by the ion left behind
             v = Value(_f(r['Level (cm-1)']), _f(r['Uncertainty (cm-1)']), r['Prefix'] == '' and r['Suffix'] == '')
             out.append(dict(config=conf, term=r['Term'], J=r['J'], level=v))
     return out

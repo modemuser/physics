@@ -419,6 +419,35 @@ def net_atom_states(
     }
 
 
+@dataclass
+class NetHamiltonian:
+    """H on the BCC sites of the four links in a periodic box: the walk's own dispersion plus the potential V."""
+    L: int
+    matvec: Callable[[NDArray[np.float64]], NDArray[np.float64]]
+    coords: NDArray[np.intp]   # signed site coordinates, shape (n, 3)
+    origin_idx: int
+    v_pot: NDArray[np.float64]
+
+
+def net_hamiltonian(
+    L: int | None = None,
+    a_B: float | None = None,
+    m: float | None = None,
+    g: float | None = None,
+    potential: str | None = None,
+    Z: int = 1,
+) -> NetHamiltonian:
+    """The same H that net_atom and net_atom_states diagonalize, as a real symmetric matvec (used by physics.thread)."""
+    L_val, m_val, _k, pot, g_val, eps, constraint, src_strength = _resolve_net_params(L, a_B, m, 5, g, potential)
+    _xs, _ys, _zs, sx, sy, sz, v_pot, _g_eff, mv = _build_net_operator(
+        L_val, m_val, pot, g_val, eps, constraint, int(Z), src_strength
+    )
+    coords = np.empty((len(sx), 3), dtype=np.intp)
+    coords[:, 0], coords[:, 1], coords[:, 2] = sx, sy, sz
+    origin_idx = int(np.nonzero((sx == 0) & (sy == 0) & (sz == 0))[0][0])
+    return NetHamiltonian(L_val, mv, coords, origin_idx, v_pot)
+
+
 # ---------------------------------------------------------------------------------------------------- 3. the targets
 
 @dataclass

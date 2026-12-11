@@ -1,0 +1,27 @@
+run2254: Lambda = W^2 + W^-2 - I, CRY-1477 latch flips, and the Hurwitz 24-cell bound state
+========================================================================================
+Part 1: The symmetric pair (Sigma, Lambda) and C4 comparison:
+  Sigma = I + W + W^-1 (3 on b, -1 on u2, 0 on V3, phi on V_{5,1}, -1/phi on V_{5,2})
+  Lambda = W^2 + W^-2 - I = Sigma^2 - 2*Sigma - 2*I (1 on b and u2, -2 on V3, -phi^2 on V_{5,1}, -1/phi^2 on V_{5,2})
+  det(Lambda) = 4, SNF(Lambda) = [1, 1, 1, 1, 1, 1, 2, 2], SNF(A) = [1, 1, 2, 2]
+  Pi5 o Lambda = A o Pi5 with A = g5^2 + g5^-2 - I = [[-1,1,1,0],[1,-1,1,0],[1,1,-1,0],[0,0,0,1]]
+  Frame (T) covariance S_Pi5 Lambda C8^-1 Lambda^T S_Pi5^T = 4 * I_3 ({4, 4, 4})
+  Pi5 o Lambda vs v_C4: ranks=(4, 4), vstack_rank=7, row_intersection_dim=1 (1D b line only)
+  Pi5 o (I + C4 + C4^2 + C4^3) rank = 4 (not equal to Pi5 o Lambda)
+
+Addendum: CRY-1477 latch flips {I, s1, s2, s1*s2} on E8 / Lambda E8 and M / A M:
+  Preserves Lambda(E8): {'I': True, 's1': False, 's2': True, 's1*s2': False}
+  Cosets of M/AM hit by Pi5(g * Lambda(E8)): {'I': [(0, 0)], 's1': [(0, 0), (0, 1)], 's2': [(0, 0)], 's1*s2': [(0, 0), (0, 1)]} -> union = [(0, 0), (0, 1)] (2/4 cosets!)
+  Cosets of M/AM hit by Pi5(g * Lambda * g (E8)): union = [(0, 0), (0, 1)] (2/4 cosets!)
+  240-root orbit sizes under latch: M/AM={1: 128, 2: 112}, E8/LamE8={1: 128, 2: 112} (vs C4 on M/AM={4: 48, 2: 24, 3: 128, 1: 40})
+  Nine-cell A3 tetrahedron {h, a1, a2, a3} cosets in M/AM: [(0, 0), (1, 0), (1, 1), (0, 1)] (all 4/4 cosets, covers M once!)
+  W (g5) action on 4 cosets: {'(0, 0)': '(0, 0)', '(1, 0)': '(0, 1)', '(1, 1)': '(1, 0)', '(0, 1)': '(1, 1)'}
+
+Part 2: Unique C_ref44 bound state on D4_ball_25 (Hurwitz 24-cell):
+  D4 roots=24, 3 Q8 cosets in 2T of sizes [8, 8, 8]
+  48 radial edges: max |amp| = 7.77e-16 (identically 0); 192 shell edges: uniform +-1/sqrt(192)
+  Overlap with cyclic triality flow (C0 -> C1 -> C2 -> C0): |<psi, flow>| = 1.000000000000
+  Vertex moments: deg0=0.00e+00, deg1=0.00e+00, deg2=6.94e-18, deg3_octupole=+0.07216878
+  Symmetries: all 24 left 2T mult=+1 (True), all 24 right 2T mult=+1 (True), conj=-1
+  All 24 root reflections act as -1 (True); exact W(D4) order 192: {1: 96, -1: 96}; W(B4) even/odd: {1: 192} / {-1: 192}
+  D4 roots across tick: <r,b>={-6: 2, -5: 1, -4: 1, -3: 3, -2: 2, -1: 2, 0: 2, 1: 2, 2: 2, 3: 3, 4: 1, 5: 1, 6: 2}, in V5(movers)=2, in V4(still)=2

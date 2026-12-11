@@ -1,0 +1,334 @@
+{
+  "part1_odd_half_and_invariance": {
+    "b_rev_equals_b": true,
+    "sigma_invariant": true,
+    "lambda_invariant": true,
+    "D_flips_sign": true,
+    "D_eigenvalues": {
+      "b": [
+        "0"
+      ],
+      "u2": [
+        "0"
+      ],
+      "V3": [
+        "+1.732051i",
+        "-1.732051i"
+      ],
+      "V(5,1)": [
+        "+1.902113i",
+        "-1.902113i"
+      ],
+      "V(5,2)": [
+        "+1.175571i",
+        "-1.175571i"
+      ]
+    }
+  },
+  "part2_d4_triality_under_W_inv": {
+    "powers_Wk_preserving_D4": [],
+    "P_D4_D_P_D4_evals_imag": [
+      1.0,
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "triality_pairings": {
+      "D": {
+        "p1": 0.0,
+        "p3": 0.0,
+        "p5": 0.0
+      },
+      "D_V3": {
+        "p1": 0.0,
+        "p3": 0.0,
+        "p5": 0.0
+      },
+      "D_V51": {
+        "p1": 0.0,
+        "p3": 0.0,
+        "p5": 0.0
+      },
+      "D_V52": {
+        "p1": 0.0,
+        "p3": 0.0,
+        "p5": 0.0
+      },
+      "W10_minus_W20": {
+        "p1": 0.0,
+        "p3": 0.0,
+        "p5": 0.0
+      }
+    },
+    "uDv_multiset_cyclic_and_reverse": {
+      "-1": 24,
+      "0": 48,
+      "1": 24
+    },
+    "C_ref44_independent_of_W": true
+  },
+  "part3_census_rungs_under_W_inv": {
+    "rungs_identical_under_W_inv": true,
+    "rungs_table": [
+      {
+        "r51": 0.0,
+        "r52": 0.0,
+        "ratio": null,
+        "count": 20
+      },
+      {
+        "r51": 0.390879,
+        "r52": 1.023335,
+        "ratio": 0.381966,
+        "count": 50
+      },
+      {
+        "r51": 0.632456,
+        "r52": 0.632456,
+        "ratio": 1.0,
+        "count": 100
+      },
+      {
+        "r51": 0.743496,
+        "r52": 1.203002,
+        "ratio": 0.618034,
+        "count": 10
+      },
+      {
+        "r51": 1.023335,
+        "r52": 0.390879,
+        "ratio": 2.618034,
+        "count": 50
+      },
+      {
+        "r51": 1.203002,
+        "r52": 0.743496,
+        "ratio": 1.618034,
+        "count": 10
+      }
+    ],
+    "causal_identical_under_W_inv": true,
+    "causal_counts": {
+      "null": 82,
+      "space-like": 128,
+      "time-like": 10,
+      "zero": 20
+    },
+    "pi5_and_round_swap_links_n2_n3": true,
+    "screen_y_axes_negated": true,
+    "five_chi_cycle_reversed": true
+  },
+  "part4_fibres_and_heat_reading": {
+    "e8_ball_growth": [
+      {
+        "R2": 0,
+        "total_e8_points": 1,
+        "distinct_spacetime_m": 1,
+        "fibre_origin": 1,
+        "mean_fibre_per_pt": 1.0,
+        "H_cond_bits": 0.0,
+        "heat_cond_kT": 0.0,
+        "H_unif_m_bits": 0.0,
+        "fibre_size_dist": {
+          "1": 1
+        }
+      },
+      {
+        "R2": 2,
+        "total_e8_points": 241,
+        "distinct_spacetime_m": 51,
+        "fibre_origin": 21,
+        "mean_fibre_per_pt": 8.1369,
+        "H_cond_bits": 2.724582,
+        "heat_cond_kT": 1.888536,
+        "H_unif_m_bits": 1.648042,
+        "fibre_size_dist": {
+          "1": 20,
+          "5": 20,
+          "10": 10,
+          "21": 1
+        }
+      },
+      {
+        "R2": 4,
+        "total_e8_points": 2401,
+        "distinct_spacetime_m": 191,
+        "fibre_origin": 51,
+        "mean_fibre_per_pt": 23.095,
+        "H_cond_bits": 4.203854,
+        "heat_cond_kT": 2.913889,
+        "H_unif_m_bits": 2.946646,
+        "fibre_size_dist": {
+          "1": 30,
+          "5": 50,
+          "10": 60,
+          "21": 20,
+          "35": 30,
+          "51": 1
+        }
+      },
+      {
+        "R2": 6,
+        "total_e8_points": 9121,
+        "distinct_spacetime_m": 431,
+        "fibre_origin": 111,
+        "mean_fibre_per_pt": 43.4307,
+        "H_cond_bits": 5.099409,
+        "heat_cond_kT": 3.534641,
+        "H_unif_m_bits": 3.434632,
+        "fibre_size_dist": {
+          "1": 60,
+          "5": 120,
+          "10": 60,
+          "21": 30,
+          "35": 110,
+          "51": 20,
+          "65": 20,
+          "95": 10,
+          "111": 1
+        }
+      },
+      {
+        "R2": 8,
+        "total_e8_points": 26641,
+        "distinct_spacetime_m": 721,
+        "fibre_origin": 171,
+        "mean_fibre_per_pt": 73.5975,
+        "H_cond_bits": 5.854852,
+        "heat_cond_kT": 4.058274,
+        "H_unif_m_bits": 4.304388,
+        "fibre_size_dist": {
+          "1": 60,
+          "5": 70,
+          "10": 160,
+          "21": 60,
+          "35": 180,
+          "51": 30,
+          "65": 50,
+          "95": 60,
+          "111": 20,
+          "130": 10,
+          "145": 20,
+          "171": 1
+        }
+      }
+    ],
+    "roots_240_only": {
+      "distinct_m": 51,
+      "fibre_origin": 20,
+      "H_cond_bits": 2.711767,
+      "heat_cond_kT": 1.879654
+    },
+    "phase_coset_windows": [
+      {
+        "label": "A4+kg |s|^2 <= 6/5 (covering)",
+        "counts_by_k": {
+          "0": 1,
+          "1": 10,
+          "2": 5,
+          "3": 5,
+          "4": 10
+        },
+        "mean_bits": 2.257542,
+        "mean_heat_kT": 1.564809
+      },
+      {
+        "label": "A4+kg |s|^2 <= 2 (one root hop)",
+        "counts_by_k": {
+          "0": 21,
+          "1": 10,
+          "2": 5,
+          "3": 5,
+          "4": 10
+        },
+        "mean_bits": 3.136006,
+        "mean_heat_kT": 2.173714
+      }
+    ],
+    "cut_and_project_windows": [
+      {
+        "R_perp": "1.0",
+        "R_scr": "sqrt(2)",
+        "total_pts": 61,
+        "distinct_m": 11,
+        "max_fibre": 11,
+        "H_cond_bits": 2.527052,
+        "heat_cond_kT": 1.751619
+      },
+      {
+        "R_perp": "1.0",
+        "R_scr": "4.0",
+        "total_pts": 181,
+        "distinct_m": 11,
+        "max_fibre": 81,
+        "H_cond_bits": 4.67249,
+        "heat_cond_kT": 3.238723
+      },
+      {
+        "R_perp": "1.0",
+        "R_scr": "7.5",
+        "total_pts": 711,
+        "distinct_m": 11,
+        "max_fibre": 261,
+        "H_cond_bits": 6.422809,
+        "heat_cond_kT": 4.451952
+      },
+      {
+        "R_perp": "sqrt(2)",
+        "R_scr": "sqrt(2)",
+        "total_pts": 251,
+        "distinct_m": 51,
+        "max_fibre": 31,
+        "H_cond_bits": 2.860421,
+        "heat_cond_kT": 1.982693
+      },
+      {
+        "R_perp": "sqrt(2)",
+        "R_scr": "4.0",
+        "total_pts": 2061,
+        "distinct_m": 51,
+        "max_fibre": 141,
+        "H_cond_bits": 6.028003,
+        "heat_cond_kT": 4.178294
+      },
+      {
+        "R_perp": "sqrt(2)",
+        "R_scr": "7.5",
+        "total_pts": 6991,
+        "distinct_m": 51,
+        "max_fibre": 471,
+        "H_cond_bits": 7.840136,
+        "heat_cond_kT": 5.434368
+      }
+    ],
+    "five_chi_heat": {
+      "m": [
+        -1,
+        -1,
+        -1,
+        0
+      ],
+      "glue_class": 3,
+      "radius_sq": "2",
+      "fibre_size": 5,
+      "bits": 2.321928094887362,
+      "heat_kT_units": 1.6094379124341003,
+      "reading": "Landauer kT ln 2 per bit is a reading (BOT-269, CRY-1376); temperature T is not derived from E8."
+    },
+    "origin_heat_R2_2": {
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "glue_class": 0,
+      "radius_sq": "2",
+      "fibre_size": 21,
+      "bits": 4.392317422778761,
+      "heat_kT_units": 3.044522437723423,
+      "reading": "Landauer kT ln 2 per bit is a reading (BOT-269, CRY-1376); temperature T is not derived from E8."
+    },
+    "reading_disclaimer": "Landauer kT ln 2 per bit is a reading (BOT-269, CRY-1376); temperature T is not derived from E8."
+  }
+}

@@ -1,0 +1,44 @@
+run2256: Odd half D = W - W^-1, D4 triality flow, 240-root census under W^-1, and heat reading
+
+1. Odd half D = W - W^-1 and invariance under W <-> W^-1:
+  b(W^-1) == b(W): True, Sigma invariant: True, Lambda invariant: True, D -> -D: True
+  Eigenvalues of D: {'b': ['0'], 'u2': ['0'], 'V3': ['+1.732051i', '-1.732051i'], 'V(5,1)': ['+1.902113i', '-1.902113i'], 'V(5,2)': ['+1.175571i', '-1.175571i']}
+
+2. Run 2254 D4 triality flow under W -> W^-1 and D:
+  C_ref44 independent of W: True, powers W^k preserving D4: []
+  Eigenvalues of P_D4 D P_D4 (imag parts): [1.0, 0.0, 0.0, -1.0]
+  <u, D v> multiset on +psi and -psi edges: {-1: 24, 0: 48, 1: 24}
+  pairing D             : p1=0.0  p3=0.0  p5=0.0
+  pairing D_V3          : p1=0.0  p3=0.0  p5=0.0
+  pairing D_V51         : p1=0.0  p3=0.0  p5=0.0
+  pairing D_V52         : p1=0.0  p3=0.0  p5=0.0
+  pairing W10_minus_W20 : p1=0.0  p3=0.0  p5=0.0
+
+3. 240-root census (golden rungs and round) under W -> W^-1:
+  rungs identical: True, causal identical: True
+  Pi5/round swaps links n2 <-> n3: True, five_chi cycle reversed: True
+  count= 20  r51=0.000000  r52=0.000000  r51/r52=None
+  count= 50  r51=0.390879  r52=1.023335  r51/r52=0.381966
+  count=100  r51=0.632456  r52=0.632456  r51/r52=1.0
+  count= 10  r51=0.743496  r52=1.203002  r51/r52=0.618034
+  count= 50  r51=1.023335  r52=0.390879  r51/r52=2.618034
+  count= 10  r51=1.203002  r52=0.743496  r51/r52=1.618034
+
+4. Fibre growth and missing phase bits (Landauer kT ln 2 per bit is a READING, temperature T not derived):
+  E8 balls |x|^2 <= R^2:
+    R^2=0: pts=    1  m_cnt=  1  fibre(0)=  1  H(X|M)=0.0000 bits (0.0000 kT)
+    R^2=2: pts=  241  m_cnt= 51  fibre(0)= 21  H(X|M)=2.7246 bits (1.8885 kT)
+    R^2=4: pts= 2401  m_cnt=191  fibre(0)= 51  H(X|M)=4.2039 bits (2.9139 kT)
+    R^2=6: pts= 9121  m_cnt=431  fibre(0)=111  H(X|M)=5.0994 bits (3.5346 kT)
+    R^2=8: pts=26641  m_cnt=721  fibre(0)=171  H(X|M)=5.8549 bits (4.0583 kT)
+    240 roots only: pts=  240  m_cnt= 51  fibre(0)= 20  H(X|M)=2.7118 bits (1.8797 kT)
+  Pure phase-space cosets A4 + k g_A4:
+    A4+kg |s|^2 <= 6/5 (covering)     : counts={0: 1, 1: 10, 2: 5, 3: 5, 4: 10}  mean=2.2575 bits (1.5648 kT)
+    A4+kg |s|^2 <= 2 (one root hop)   : counts={0: 21, 1: 10, 2: 5, 3: 5, 4: 10}  mean=3.1360 bits (2.1737 kT)
+  Cut-and-project windows (run 2247):
+    W=1.0     R_scr=sqrt(2): pts=  61  m_cnt= 11  max_f=11  H(X|M)=2.5271 bits (1.7516 kT)
+    W=1.0     R_scr=4.0    : pts= 181  m_cnt= 11  max_f=81  H(X|M)=4.6725 bits (3.2387 kT)
+    W=1.0     R_scr=7.5    : pts= 711  m_cnt= 11  max_f=261  H(X|M)=6.4228 bits (4.4520 kT)
+    W=sqrt(2) R_scr=sqrt(2): pts= 251  m_cnt= 51  max_f=31  H(X|M)=2.8604 bits (1.9827 kT)
+    W=sqrt(2) R_scr=4.0    : pts=2061  m_cnt= 51  max_f=141  H(X|M)=6.0280 bits (4.1783 kT)
+    W=sqrt(2) R_scr=7.5    : pts=6991  m_cnt= 51  max_f=471  H(X|M)=7.8401 bits (5.4344 kT)

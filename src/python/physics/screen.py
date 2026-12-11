@@ -6,10 +6,13 @@ Implements runs 2246-2254 as exact Fraction/integer algebra where rational, and 
 Records cited:
     CRY-1676  the day's five chi (sum = -b, mutual inner product +1)
     CRY-1836  Phi_5 intertwiner and Pi_5 : E8 -> M = span_Z(n_1..n_4)
+    BOT-269   counting half of Landauer's principle (merging k states requires log2 k tape entries)
+    CRY-1376  Landauer kT ln 2 per bit as a reading (temperature not derived)
     CRY-NEW-1 cells on E8's lattice, nine-cells S_a and S_b, five chi as edges
     CRY-NEW-4 E8 = A4^still + A4 with glue Z/5Z, cut-and-project onto V_(5,1), inflation Sigma, Pisano periods
     CRY-NEW-5 Lambda = W^2 + W^-2 - I and Pi_5 o Lambda = A_round o Pi_5 with {4, 4, 4} covariance
     CRY-NEW-12 E8 / Lambda E8 = Z/2 x Z/2, M / A_round M, nine-cell A3 tetrahedron corners in all 4 cosets
+    CRY-NEW-15 two-way modem (split/lift), fibre counting, odd half D = W - W^-1, phase-window heat reading
 """
 from __future__ import annotations
 
@@ -859,3 +862,292 @@ def pisano_period(n: int) -> int:
         if k > n ** 4 + 1:
             raise RuntimeError(f"Pisano period did not converge for n={n}")
     return k
+
+
+# ---- 6. Two-way modem (split/lift), fibres, odd half D = W - W^-1, and heat reading ----------
+
+@lru_cache(maxsize=1)
+def _exact_glue_maps() -> dict:
+    """Cached exact rational maps between V_4, V_5, M, and (A4^still, A4) coordinates."""
+    BV4, Phi5 = _v4_setup()
+    BV4_Phi5 = _to_frac_mat(_mat_mul(BV4, Phi5))  # 8 x 4: m in M -> V_4 in Q^8
+    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
+
+    B_st_rows = a4_still_basis()  # 4 x 8
+    B_st = _mat_T([[Fraction(x) for x in r] for r in B_st_rows])  # 8 x 4
+    G_st = _mat_mul(_mat_mul(_mat_T(B_st), C8), B_st)
+    coords_st_from_e8 = _to_frac_mat(_mat_mul(exact_inverse(G_st), _mat_mul(_mat_T(B_st), C8)))  # 4 x 8
+
+    B_a4_rows = a4_basis()  # 4 x 8
+    B_a4 = _mat_T([[Fraction(x) for x in r] for r in B_a4_rows])  # 8 x 4
+    G_a4 = _mat_mul(_mat_mul(_mat_T(B_a4), C8), B_a4)
+    coords_a4_from_e8 = _to_frac_mat(_mat_mul(exact_inverse(G_a4), _mat_mul(_mat_T(B_a4), C8)))  # 4 x 8
+
+    _, c_st_f, c_a4_f = e8_glue_generator()
+    G_a4_int = tuple(tuple(int(x.numerator) for x in r) for r in G_a4)
+    G_st_int = tuple(tuple(int(x.numerator) for x in r) for r in G_st)
+    return {
+        "BV4_Phi5": BV4_Phi5,
+        "B_st": _to_frac_mat(B_st),
+        "B_a4": _to_frac_mat(B_a4),
+        "coords_st_from_e8": coords_st_from_e8,
+        "coords_a4_from_e8": coords_a4_from_e8,
+        "c_st": tuple(Fraction(x) for x in c_st_f),
+        "c_a4": tuple(Fraction(x) for x in c_a4_f),
+        "G_a4_int": G_a4_int,
+        "G_st_int": G_st_int,
+    }
+
+
+def _norm2_exact(v: Sequence) -> Fraction:
+    """Exact E8 squared norm v^T C_8 v over Fraction."""
+    fv = [Fraction(x) for x in v]
+    tot = Fraction(0)
+    for i in range(8):
+        vi = fv[i]
+        if vi == 0:
+            continue
+        row = CARTAN[i]
+        tot += vi * sum((int(row[j]) * fv[j] for j in range(8)), Fraction(0))
+    return tot
+
+
+def v4_from_m(m: Sequence[int]) -> tuple[Fraction, ...]:
+    """Exact inverse of pi5 on V_4: BV4 @ Phi5 @ m in Q^8 [CRY-1836, CRY-NEW-15]."""
+    if len(m) != 4:
+        raise ValueError(f"Expected 4-vector m, got length {len(m)}")
+    fm = [Fraction(int(x)) for x in m]
+    M = _exact_glue_maps()["BV4_Phi5"]
+    return tuple(sum((M[i][j] * fm[j] for j in range(4)), Fraction(0)) for i in range(8))
+
+
+def glue_class_m(m: Sequence[int]) -> int:
+    """Unique glue class k in 0..4 fixed by spacetime point m in M = span_Z(n_1..n_4) [CRY-NEW-4, CRY-NEW-15]."""
+    v4 = v4_from_m(m)
+    gm = _exact_glue_maps()
+    coords = _mat_vec(gm["coords_st_from_e8"], v4)
+    c_st = gm["c_st"]
+    for k in range(5):
+        if all((coords[j] - k * c_st[j]).denominator == 1 for j in range(4)):
+            return k
+    raise ValueError(f"Spacetime point m={tuple(m)} does not lift to P_V4(E8)")
+
+
+def glue_class_s(s: Sequence) -> int:
+    """Unique glue class k in 0..4 of a screen point s in A4* = P_5(E8) subset V_5 [CRY-NEW-4, CRY-NEW-15]."""
+    if len(s) != 8:
+        raise ValueError(f"Expected 8-vector s in V_5, got length {len(s)}")
+    fs = tuple(Fraction(x) for x in s)
+    gm = _exact_glue_maps()
+    coords = _mat_vec(gm["coords_a4_from_e8"], fs)
+    rebuilt = _mat_vec(gm["B_a4"], coords)
+    if rebuilt != fs:
+        raise ValueError("Screen point s does not lie in V_5")
+    c_a4 = gm["c_a4"]
+    for k in range(5):
+        if all((coords[j] - k * c_a4[j]).denominator == 1 for j in range(4)):
+            return k
+    raise ValueError("Screen point s does not lie in A4* = P_5(E8)")
+
+
+def split(x: Sequence[int]) -> tuple[tuple[int, int, int, int], tuple[Fraction, ...], tuple[int, int]]:
+    """Exact forward half of the two-way modem: E8 lattice point x -> (m, s, c) [CRY-NEW-15].
+
+    Returns:
+        m = pi5(x) in Z^4 (spacetime link coordinates, visible to observer)
+        s = P5(x) in Q^8 (screen phase in A4* subset V_5, invisible to observer)
+        c = round_coset(x) in {(0,0),(1,0),(0,1),(1,1)} (E8 / Lambda E8 lens class, fixed by m).
+    """
+    if len(x) != 8:
+        raise ValueError(f"Expected 8-vector x, got length {len(x)}")
+    ix = tuple(int(v) for v in x)
+    m = pi5(ix)
+    s = _mat_vec(P5(), [Fraction(v) for v in ix])
+    c = round_coset(ix)
+    return m, s, c
+
+
+def lift(
+    m: Sequence[int],
+    s: Sequence,
+    c: Sequence[int] | None = None,
+) -> tuple[int, ...]:
+    """Exact inverse half of the two-way modem: (m, s, c) -> x in E8 [CRY-NEW-15].
+
+    Verifies that the lens coset c agrees with m mod A_round M and that m and s share the same
+    Z/5 glue class, returning the unique integer E8 lattice point x = v4_from_m(m) + s.
+    """
+    if len(m) != 4:
+        raise ValueError(f"Expected 4-vector m, got length {len(m)}")
+    im = tuple(int(v) for v in m)
+    expected_c = ((im[0] - im[2]) % 2, (im[1] - im[2]) % 2)
+    if c is not None and (int(c[0]) % 2, int(c[1]) % 2) != expected_c:
+        raise ValueError(f"Lens coset {tuple(c)} does not match spacetime point m={im} (expected {expected_c})")
+    km = glue_class_m(im)
+    ks = glue_class_s(s)
+    if km != ks:
+        raise ValueError(f"Glue class mismatch: m has k={km}, s has k={ks}")
+    v4 = v4_from_m(im)
+    fs = tuple(Fraction(v) for v in s)
+    x_frac = tuple(v4[i] + fs[i] for i in range(8))
+    if any(v.denominator != 1 for v in x_frac):
+        raise ValueError("Lifted vector is not in integer E8 root lattice")
+    return tuple(int(v.numerator) for v in x_frac)
+
+
+def _a4_coset_ball_vectors(k: int, radius_sq: Fraction | int | float) -> list[tuple[Fraction, ...]]:
+    """All exact Q^8 vectors s in (A4 + k g_A4) with s^T C_8 s <= radius_sq."""
+    k_mod = int(k) % 5
+    is_float = isinstance(radius_sq, float)
+    r2_val = float(radius_sq)
+    if r2_val < -1e-12:
+        return []
+    r2_exact = None if is_float else Fraction(radius_sq)
+    if r2_exact is not None and r2_exact < 0:
+        return []
+
+    d = _screen_basis_data()
+    gm = _exact_glue_maps()
+    U_a4 = _cholesky_upper(d["G_a4"])
+    G_a4_int = gm["G_a4_int"]
+    B_a4 = gm["B_a4"]
+    c_a4 = gm["c_a4"]
+    g_a4_np = np.array([float(x) for x in c_a4], dtype=np.float64)
+    r_bound = math.sqrt(max(r2_val, 0.0)) + 0.05
+    z_ints = _enumerate_shifted_a4(U_a4, k_mod * g_a4_np, r_bound)
+
+    out: list[tuple[Fraction, ...]] = []
+    for row in z_ints:
+        z_frac = [Fraction(int(row[j])) + k_mod * c_a4[j] for j in range(4)]
+        n2 = Fraction(0)
+        for i in range(4):
+            zi = z_frac[i]
+            if zi != 0:
+                n2 += zi * sum((G_a4_int[i][j] * z_frac[j] for j in range(4)), Fraction(0))
+        if (float(n2) <= r2_val + 1e-12) if is_float else (n2 <= r2_exact):
+            s_vec = tuple(
+                sum((B_a4[i][j] * z_frac[j] for j in range(4)), Fraction(0))
+                for i in range(8)
+            )
+            out.append(s_vec)
+    return out
+
+
+def a4_coset_ball_count(k: int, radius_sq: Fraction | int | float) -> int:
+    """Count exact points s in (A4 + k g_A4) with |s|^2 <= radius_sq [CRY-NEW-15]."""
+    return len(_a4_coset_ball_vectors(k, radius_sq))
+
+
+def e8_ball(radius_sq: int) -> list[tuple[int, ...]]:
+    """All integer E8 lattice points x with inner(x, x) <= radius_sq via A4^still + A4 + Z/5 glue [CRY-NEW-15]."""
+    r2_int = int(radius_sq)
+    if r2_int < 0:
+        return []
+    d = _screen_basis_data()
+    gm = _exact_glue_maps()
+    U_st = _cholesky_upper(d["G_st"])
+    U_a4 = _cholesky_upper(d["G_a4"])
+    B_st_i = np.array(a4_still_basis(), dtype=np.int64)
+    B_a4_i = np.array(a4_basis(), dtype=np.int64)
+    glue_r, _, _ = e8_glue_generator()
+    glue_i = np.array(glue_r, dtype=np.int64)
+    g_st_np = np.array([float(x) for x in gm["c_st"]], dtype=np.float64)
+    g_a4_np = np.array([float(x) for x in gm["c_a4"]], dtype=np.float64)
+
+    r_bound = math.sqrt(float(r2_int)) + 0.05
+    pts: list[tuple[int, ...]] = []
+    for k in range(5):
+        ys = _enumerate_shifted_a4(U_st, k * g_st_np, r_bound)
+        for y in ys:
+            yc = y.astype(np.float64) + k * g_st_np
+            n2_st = float(yc @ d["G_st"] @ yc)
+            rem = float(r2_int) - n2_st
+            if rem < -1e-9:
+                continue
+            zs = _enumerate_shifted_a4(U_a4, k * g_a4_np, math.sqrt(max(rem, 0.0)) + 0.05)
+            if len(zs) == 0:
+                continue
+            base = y @ B_st_i + k * glue_i
+            cand = base[None, :] + zs @ B_a4_i
+            n2s = np.einsum("ij,jk,ik->i", cand, CARTAN, cand)
+            for row, n2 in zip(cand, n2s):
+                if int(n2) <= r2_int:
+                    pts.append(tuple(int(t) for t in row))
+    return pts
+
+
+def fibre_counts(radius_sq: int) -> dict[tuple[int, int, int, int], int]:
+    """Count how many E8 ball points (|x|^2 <= radius_sq) share each spacetime image m = pi5(x) [CRY-NEW-15]."""
+    counts: dict[tuple[int, int, int, int], int] = {}
+    for x in e8_ball(radius_sq):
+        m = pi5(x)
+        counts[m] = counts.get(m, 0) + 1
+    return counts
+
+
+def fibre_of(m: Sequence[int], radius_sq: int) -> list[tuple[int, ...]]:
+    """All E8 points x with inner(x, x) <= radius_sq and pi5(x) == tuple(m) [CRY-NEW-15]."""
+    im = tuple(int(v) for v in m)
+    v4 = v4_from_m(im)
+    rem = Fraction(int(radius_sq)) - _norm2_exact(v4)
+    if rem < 0:
+        return []
+    k = glue_class_m(im)
+    c = ((im[0] - im[2]) % 2, (im[1] - im[2]) % 2)
+    return [lift(im, s, c) for s in _a4_coset_ball_vectors(k, rem)]
+
+
+@lru_cache(maxsize=1)
+def odd_tick_matrix() -> tuple[tuple[int, ...], ...]:
+    """Integer antisymmetric half D = W - W^-1 (2i sin theta on each eigenspace) [CRY-NEW-15]."""
+    pows = tick_powers()
+    W, Winv = pows[1], pows[29]
+    return tuple(tuple(int(W[i][j] - Winv[i][j]) for j in range(8)) for i in range(8))
+
+
+def odd_eigenvalues_on_parts() -> dict[str, dict]:
+    """Exact verification and eigenvalues of D = W - W^-1 on the five W-eigenspaces [CRY-NEW-15]."""
+    D = _to_frac_mat(odd_tick_matrix())
+    C8 = [[Fraction(int(CARTAN[i, j])) for j in range(8)] for i in range(8)]
+    assert _mat_mul(_mat_T(D), C8) == [[-x for x in r] for r in _mat_mul(C8, D)]
+    p1, p2, p3, p5 = P1(), P2(), P3(), P5()
+    K = K_operator()
+    zero = [[Fraction(0) for _ in range(8)] for _ in range(8)]
+    assert _mat_mul(D, p1) == zero
+    assert _mat_mul(D, p2) == zero
+    D2 = _mat_mul(D, D)
+    assert _mat_mul(D2, p3) == [[-3 * x for x in r] for r in p3]
+    two_D2_p5 = [[2 * x for x in r] for r in _mat_mul(D2, p5)]
+    rhs_p5 = [[-5 * p5[i][j] - K[i][j] for j in range(8)] for i in range(8)]
+    assert two_D2_p5 == rhs_p5
+    s5 = math.sqrt(5.0)
+    return {
+        "b": {"dim": 1, "eigenvalues": (0.0j,)},
+        "u2": {"dim": 1, "eigenvalues": (0.0j,)},
+        "V3": {"dim": 2, "eigenvalues": (1j * math.sqrt(3.0), -1j * math.sqrt(3.0))},
+        "V(5,1)": {"dim": 2, "eigenvalues": (1j * math.sqrt((5.0 + s5) / 2.0), -1j * math.sqrt((5.0 + s5) / 2.0))},
+        "V(5,2)": {"dim": 2, "eigenvalues": (1j * math.sqrt((5.0 - s5) / 2.0), -1j * math.sqrt((5.0 - s5) / 2.0))},
+    }
+
+
+def phase_window_bits(m: Sequence[int], radius_sq: Fraction | int | float = 2) -> dict:
+    """Fibre size and log2 bit count over one tick/phase window at spacetime point m [BOT-269, CRY-1376, CRY-NEW-15].
+
+    Plainly marks Landauer's kT ln 2 per bit as a reading: counting bits is derived from E8,
+    while thermodynamic temperature T is not derived.
+    """
+    im = tuple(int(v) for v in m)
+    k = glue_class_m(im)
+    n = a4_coset_ball_count(k, radius_sq)
+    bits = math.log2(n) if n > 0 else None
+    kT_units = (bits * math.log(2.0)) if bits is not None else None
+    return {
+        "m": im,
+        "glue_class": k,
+        "radius_sq": str(radius_sq),
+        "fibre_size": n,
+        "bits": bits,
+        "heat_kT_units": kT_units,
+        "reading": "Landauer kT ln 2 per bit is a reading (BOT-269, CRY-1376); temperature T is not derived from E8.",
+    }
+

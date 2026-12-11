@@ -9,9 +9,13 @@ Verifies every exact rational/integer identity and sqrt(5) eigenspace relation:
   - Four corners of the nine-cell A3 tetrahedron in 4 distinct classes of E8 / Lambda E8 = Z/2 x Z/2
   - Exact Pisano periods 3, 8, 6, 20, 24, 16, 12, 60 for N = 2, 3, 4, 5, 6, 7, 8, 10
   - Cut-and-project 10-fold symmetry and Sigma scaling by phi on V_(5,1)
+  - Two-way modem split/lift bijection on all 240 roots and E8 ball |x|^2 <= 8
+  - Fibre counting, five chi (1 point, 5 phases), and 20 neutrino singlets (all phase)
+  - Odd half D = W - W^-1 (2i sin theta) and invariance of Sigma/Lambda/projectors under W -> W^-1
 """
 from __future__ import annotations
 
+import collections
 import itertools
 import math
 import sys
@@ -19,7 +23,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from .. import e8, screen, tick
+from .. import e8, labels, screen, tick
 
 SLOW: list = []
 
@@ -255,3 +259,156 @@ def test_CRY_NEW_4_cut_and_project_and_inflation():
     img_e8 = e8_pts @ S8.T
     xy_sig = np.array([screen.project_screen(v) for v in img_e8])
     assert np.allclose(xy_sig, screen.PHI * xy, atol=1e-11)
+
+
+def test_CRY_NEW_15_two_way_modem_bijection_and_glue():
+    """split/lift is a bijection on E8 (240 roots and |x|^2 <= 8 ball) with m fixing the Z/5 glue class of s."""
+    # All 240 roots
+    for r in e8.ROOTS:
+        m, s, c = screen.split(r)
+        assert screen.lift(m, s, c) == r
+        assert screen.glue_class_m(m) == screen.glue_class_s(s)
+
+    # Exhaustive E8 ball |x|^2 <= 8 (26,641 points, exact shells {0:1, 2:240, 4:2160, 6:6720, 8:17520})
+    ball = screen.e8_ball(8)
+    assert len(ball) == 26641
+    shells = collections.Counter(e8.inner(x, x) for x in ball)
+    assert dict(sorted(shells.items())) == {0: 1, 2: 240, 4: 2160, 6: 6720, 8: 17520}
+
+    seen_triples = set()
+    for x in ball:
+        triple = screen.split(x)
+        seen_triples.add(triple)
+        assert screen.lift(*triple) == x
+    assert len(seen_triples) == len(ball)
+
+    # Glue constraint test: pick one representative m per glue class k = 0..4;
+    # every s in A4 + k g_A4 lifts cleanly, while any s in A4 + k' g_A4 (k' != k) raises ValueError.
+    m_by_k = {}
+    for r in e8.ROOTS:
+        m, _, _ = screen.split(r)
+        k = screen.glue_class_m(m)
+        if k not in m_by_k:
+            m_by_k[k] = m
+        if len(m_by_k) == 5:
+            break
+    assert set(m_by_k.keys()) == {0, 1, 2, 3, 4}
+
+    s_balls = {k: screen._a4_coset_ball_vectors(k, 4) for k in range(5)}
+    for k, m in m_by_k.items():
+        c = ((m[0] - m[2]) % 2, (m[1] - m[2]) % 2)
+        for s in s_balls[k]:
+            x = screen.lift(m, s, c)
+            assert screen.split(x) == (m, s, c)
+        for k_other in range(5):
+            if k_other == k:
+                continue
+            try:
+                screen.lift(m, s_balls[k_other][0], c)
+                raise AssertionError("Expected ValueError on mismatched glue class")
+            except ValueError:
+                pass
+        wrong_c = (1 - c[0], c[1])
+        try:
+            screen.lift(m, s_balls[k][0], wrong_c)
+            raise AssertionError("Expected ValueError on mismatched lens coset")
+        except ValueError:
+            pass
+
+
+def test_CRY_NEW_15_fibres_five_chi_and_neutrino_singlets():
+    """Fibre sizes grow as A4, match five chi (1 point, 5 phases) and 20 neutrino singlets (all phase)."""
+    fc2 = screen.fibre_counts(2)
+    assert len(fc2) == 51
+    assert dict(sorted(collections.Counter(fc2.values()).items())) == {1: 20, 5: 20, 10: 10, 21: 1}
+
+    fc8 = screen.fibre_counts(8)
+    assert len(fc8) == 721
+    assert dict(sorted(collections.Counter(fc8.values()).items())) == {
+        1: 60, 5: 70, 10: 160, 21: 60, 35: 180, 51: 30,
+        65: 50, 95: 60, 111: 20, 130: 10, 145: 20, 171: 1,
+    }
+
+    # Fibre over m = (0,0,0,0) grows exactly as A4 ball counts
+    origin_growth = [len(screen.fibre_of((0, 0, 0, 0), r2)) for r2 in (0, 2, 4, 6, 8)]
+    a4_growth = [screen.a4_coset_ball_count(0, r2) for r2 in (0, 2, 4, 6, 8)]
+    assert origin_growth == a4_growth == [1, 21, 51, 111, 171]
+
+    # Every fibre in |x|^2 <= 8 matches the exact shifted-A4 ball count for its remaining norm^2
+    for m, cnt in fc8.items():
+        rem = Fraction(8) - screen._norm2_exact(screen.v4_from_m(m))
+        assert cnt == screen.a4_coset_ball_count(screen.glue_class_m(m), rem)
+
+    # Five chi: one spacetime point (-1,-1,-1,0), five distinct screen phases
+    chi = screen.five_chi()
+    chi_splits = [screen.split(r) for r in chi]
+    assert {m for m, _, _ in chi_splits} == {(-1, -1, -1, 0)}
+    assert len({s for _, s, _ in chi_splits}) == 5
+    assert set(screen.fibre_of((-1, -1, -1, 0), 2)) == set(chi)
+
+    # 20 neutrino singlets (tick_frame_label): all 20 have m = 0 and full phase s = r
+    nu_singlets = [r for r in e8.ROOTS if labels.tick_frame_label(r).kind == "nu^c/singlet"]
+    assert len(nu_singlets) == 20
+    assert set(nu_singlets) == set(screen.movers())
+    for r in nu_singlets:
+        m, s, c = screen.split(r)
+        assert m == (0, 0, 0, 0) and c == (0, 0)
+        assert tuple(int(v.numerator) for v in s) == r
+    assert set(screen.fibre_of((0, 0, 0, 0), 2)) == {(0,) * 8} | set(nu_singlets)
+
+    # Phase window heat reading sanity check
+    pw = screen.phase_window_bits((0, 0, 0, 0), 2)
+    assert pw["fibre_size"] == 21
+    assert abs(pw["bits"] - math.log2(21)) < 1e-12
+    assert "reading" in pw["reading"].lower()
+
+
+def test_CRY_NEW_15_odd_half_D_and_sigma_lambda_blindness():
+    """D = W - W^-1 has eigenvalues 2i sin(theta) while Sigma, Lambda, and projectors are invariant under W <-> W^-1."""
+    oe = screen.odd_eigenvalues_on_parts()
+    assert oe["b"]["eigenvalues"] == (0.0j,)
+    assert oe["u2"]["eigenvalues"] == (0.0j,)
+
+    D = np.array(screen.odd_tick_matrix(), dtype=np.float64)
+    p1 = np.array([[float(x) for x in r] for r in screen.P1()])
+    p2 = np.array([[float(x) for x in r] for r in screen.P2()])
+    p3 = np.array([[float(x) for x in r] for r in screen.P3()])
+    p5p, p5m = screen.P5_planes()
+    for key, P in [("b", p1), ("u2", p2), ("V3", p3), ("V(5,1)", p5p), ("V(5,2)", p5m)]:
+        evs = sorted([z for z in np.linalg.eigvals(D @ P) if abs(z) > 1e-9], key=lambda c: c.imag, reverse=True)
+        exp = sorted([z for z in oe[key]["eigenvalues"] if abs(z) > 1e-9], key=lambda c: c.imag, reverse=True)
+        assert len(evs) == len(exp)
+        assert all(abs(a - b) < 1e-11 for a, b in zip(evs, exp))
+
+    # Symmetry under W <-> W^-1: compute Sigma, Lambda, K, P1..P5 from reversed reflection order (W_rev == W^-1)
+    W = np.array(tick.tick_matrix(), dtype=np.int64)
+    Winv = np.array(tick.tick_matrix(list(reversed(tick.STANDARD_ORDER))), dtype=np.int64)
+    assert np.array_equal(W @ Winv, np.eye(8, dtype=np.int64))
+    pows_inv = [np.eye(8, dtype=np.int64)]
+    for _ in range(29):
+        pows_inv.append(Winv @ pows_inv[-1])
+
+    # Sigma, Lambda, D under W -> W^-1
+    I8 = np.eye(8, dtype=np.int64)
+    Sig_inv = I8 + Winv + pows_inv[29]
+    Lam_inv = pows_inv[2] + pows_inv[28] - I8
+    D_inv = Winv - pows_inv[29]
+    assert np.array_equal(Sig_inv, np.array(screen.sigma_matrix(), dtype=np.int64))
+    assert np.array_equal(Lam_inv, np.array(screen.lambda_matrix(), dtype=np.int64))
+    assert np.array_equal(D_inv, -np.array(screen.odd_tick_matrix(), dtype=np.int64))
+
+    for nm, fn in [
+        ("P1", lambda t: 1),
+        ("P2", lambda t: 1 if t % 2 == 0 else -1),
+        ("P3", lambda t: 2 if t % 3 == 0 else -1),
+        ("P5", lambda t: 4 if t % 5 == 0 else -1),
+    ]:
+        proj_inv = sum(Fraction(fn(t), 30) * pows_inv[t].astype(object) for t in range(30))
+        proj_std = getattr(screen, nm)()
+        assert all(proj_inv[i, j] == proj_std[i][j] for i in range(8) for j in range(8))
+
+    K_inv = (2 * (Winv + pows_inv[29]) + I8).astype(object) @ np.array(
+        [[x for x in r] for r in screen.P5()], dtype=object
+    )
+    K_std = screen.K_operator()
+    assert all(K_inv[i, j] == K_std[i][j] for i in range(8) for j in range(8))

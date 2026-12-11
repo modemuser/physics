@@ -1,0 +1,73 @@
+run2246: The nine-cell to the tetrahedron (exact SymPy)
+========================================================================
+S_a and S_b constructed: 9 holons each, |sum(S_a)|^2 = 72
+Verified: 72 edges + 168 signed triangles == 240 roots; W(S_a) == S_b.
+Verified: Pi5(S_b) == g5(Pi5(S_a)).
+
+--- Map A: Pi5 = Phi5^-1 o P_V4 (lattice bijection M <-> P_V4(Lambda)) ---
+rank=4, ker_dim=4, roots_in_ker=20, ker_in_W_spaces={'V1(b)': 0, 'V2(u2)': 0, 'V3(thirds)': 0, 'V5(fifths)': 4}
+distinct 4D vertices of S_a: 5 -> [['(0, 0, 0, 0)', ['p0']], ['(-1, -1, -1, 0)', ['h1', 'h2', 'h3', 'h4', 'h5']], ['(-2, -1, -1, 1)', ['a1']], ['(-1, -1, -2, 1)', ['a2']], ['(-1, -2, -1, 1)', ['a3']]]
+distinct 3D (tau-frame) vertices of S_a: 5 -> [['(0, 0, 0)', ['p0']], ['(-1/2, -1/2, 1/2)', ['h1', 'h2', 'h3', 'h4', 'h5']], ['(-3/2, -3/2, 1/2)', ['a1']], ['(-1/2, -3/2, 3/2)', ['a2']], ['(-3/2, -1/2, 3/2)', ['a3']]]
+3D (tau-frame) squared distances among distinct vertices: ['19/4', '2', '3/4']
+3D (g5 rest frame v1=n1+n2+n3) distinct vertices: [['(0, 0, 0)', ['p0', 'h1', 'h2', 'h3', 'h4', 'h5']], ['(-1/2, -1/6, -1/2)', ['a1']], ['(0, 1/3, -1/2)', ['a2']], ['(1/2, -1/6, -1/2)', ['a3']]]
+3D (g5 rest frame) squared distances (scaled by 1): ['13/6', '2']
+72 edges by role: {'origin->five': {'timelike': 5}, 'origin->added': {'timelike': 3}, 'five->origin': {'timelike': 5}, 'five->five': {'zero': 20}, 'five->added': {'A3_step': 15}, 'added->origin': {'timelike': 3}, 'added->five': {'A3_step': 15}, 'added->added': {'A3_step': 6}}
+72 edges Minkowski norms qM: {'-6': 10, '-2': 6, '0': 20, '2': 36}
+special edges: zero=20, single_link=[], A3_step=36, other_null=[]
+240 roots categories: {'spacelike_other': 32, 'single_link': 80, 'other_null': 20, 'timelike': 52, 'A3_step': 36, 'zero': 20}
+240 roots norms qM: {'-6': 10, '-2': 42, '0': 120, '2': 66, '6': 2}
+126 tetrahedra 4D affine ranks: {1: 40, 2: 60, 3: 21, 0: 5}, 3D tau-frame ranks: {1: 40, 2: 60, 3: 21, 0: 5}, regular 3D tets: 5
+
+--- Map B1: Pi_tau = Phi_tau^-1 o P_V4 (tau along b) ---
+rank=4, ker_dim=4, roots_in_ker=20, ker_in_W_spaces={'V1(b)': 0, 'V2(u2)': 0, 'V3(thirds)': 0, 'V5(fifths)': 4}
+distinct 4D vertices of S_a: 5 -> [['(0, 0, 0, 0)', ['p0']], ['(-3/2, -3/2, -3/2, -3/2)', ['h1', 'h2', 'h3', 'h4', 'h5']], ['(-1, -5/3, -5/3, -2/3)', ['a1']], ['(-1, -5/3, -2/3, -5/3)', ['a2']], ['(-1, -2/3, -5/3, -5/3)', ['a3']]]
+distinct 3D (tau-frame) vertices of S_a: 4 -> [['(0, 0, 0)', ['p0', 'h1', 'h2', 'h3', 'h4', 'h5']], ['(-1/6, -1/6, 5/6)', ['a1']], ['(-1/6, 5/6, -1/6)', ['a2']], ['(5/6, -1/6, -1/6)', ['a3']]]
+3D (tau-frame) squared distances among distinct vertices: ['2', '3/4']
+72 edges by role: {'origin->five': {'timelike': 5}, 'origin->added': {'timelike': 3}, 'five->origin': {'timelike': 5}, 'five->five': {'zero': 20}, 'five->added': {'other_null': 15}, 'added->origin': {'timelike': 3}, 'added->five': {'other_null': 15}, 'added->added': {'A3_step': 6}}
+72 edges Minkowski norms qM: {'-27': 10, '-18': 6, '0': 50, '2': 6}
+special edges: zero=20, single_link=[], A3_step=6, other_null=[('h1->a1', '(1/2, -1/6, -1/6, 5/6)'), ('h1->a2', '(1/2, -1/6, 5/6, -1/6)'), ('h1->a3', '(1/2, 5/6, -1/6, -1/6)'), ('h2->a1', '(1/2, -1/6, -1/6, 5/6)'), ('h2->a2', '(1/2, -1/6, 5/6, -1/6)'), ('h2->a3', '(1/2, 5/6, -1/6, -1/6)'), ('h3->a1', '(1/2, -1/6, -1/6, 5/6)'), ('h3->a2', '(1/2, -1/6, 5/6, -1/6)'), ('h3->a3', '(1/2, 5/6, -1/6, -1/6)'), ('h4->a1', '(1/2, -1/6, -1/6, 5/6)'), ('h4->a2', '(1/2, -1/6, 5/6, -1/6)'), ('h4->a3', '(1/2, 5/6, -1/6, -1/6)'), ('h5->a1', '(1/2, -1/6, -1/6, 5/6)'), ('h5->a2', '(1/2, -1/6, 5/6, -1/6)'), ('h5->a3', '(1/2, 5/6, -1/6, -1/6)'), ('a1->h1', '(-1/2, 1/6, 1/6, -5/6)'), ('a1->h2', '(-1/2, 1/6, 1/6, -5/6)'), ('a1->h3', '(-1/2, 1/6, 1/6, -5/6)'), ('a1->h4', '(-1/2, 1/6, 1/6, -5/6)'), ('a1->h5', '(-1/2, 1/6, 1/6, -5/6)'), ('a2->h1', '(-1/2, 1/6, -5/6, 1/6)'), ('a2->h2', '(-1/2, 1/6, -5/6, 1/6)'), ('a2->h3', '(-1/2, 1/6, -5/6, 1/6)'), ('a2->h4', '(-1/2, 1/6, -5/6, 1/6)'), ('a2->h5', '(-1/2, 1/6, -5/6, 1/6)'), ('a3->h1', '(-1/2, -5/6, 1/6, 1/6)'), ('a3->h2', '(-1/2, -5/6, 1/6, 1/6)'), ('a3->h3', '(-1/2, -5/6, 1/6, 1/6)'), ('a3->h4', '(-1/2, -5/6, 1/6, 1/6)'), ('a3->h5', '(-1/2, -5/6, 1/6, 1/6)')]
+240 roots categories: {'single_link': 30, 'timelike': 152, 'other_null': 30, 'A3_step': 6, 'zero': 20, 'spacelike_other': 2}
+240 roots norms qM: {'-27': 10, '-18': 12, '-34/3': 30, '-20/3': 40, '-7/3': 60, '0': 80, '1/3': 2, '2': 6}
+126 tetrahedra 4D affine ranks: {1: 40, 2: 60, 3: 21, 0: 5}, 3D tau-frame ranks: {0: 15, 1: 60, 2: 45, 3: 6}, regular 3D tets: 0
+
+--- Map B2: Pi_Z = Phi_Z^-1 o P_V4 ---
+rank=4, ker_dim=4, roots_in_ker=20, ker_in_W_spaces={'V1(b)': 0, 'V2(u2)': 0, 'V3(thirds)': 0, 'V5(fifths)': 4}
+distinct 4D vertices of S_a: 5 -> [['(0, 0, 0, 0)', ['p0']], ['(-1/5, -1/5, 0, 0)', ['h1', 'h2', 'h3', 'h4', 'h5']], ['(-1, 0, 2/3, -1/3)', ['a1']], ['(-1, 0, -1/3, 2/3)', ['a2']], ['(0, 1, -1/3, -1/3)', ['a3']]]
+distinct 3D (tau-frame) vertices of S_a: 5 -> [['(0, 0, 0)', ['p0']], ['(-1/5, 0, 0)', ['h1', 'h2', 'h3', 'h4', 'h5']], ['(-2/3, 0, -1)', ['a1']], ['(-2/3, -1, 0)', ['a2']], ['(5/6, -1/2, -1/2)', ['a3']]]
+3D (tau-frame) squared distances among distinct vertices: ['1/25', '11/4', '13/9', '1411/900', '2', '274/225', '43/36']
+72 edges by role: {'origin->five': {'timelike': 5}, 'origin->added': {'spacelike_other': 3}, 'five->origin': {'timelike': 5}, 'five->five': {'zero': 20}, 'five->added': {'spacelike_other': 15}, 'added->origin': {'spacelike_other': 3}, 'added->five': {'spacelike_other': 15}, 'added->added': {'A3_step': 2, 'spacelike_other': 4}}
+72 edges Minkowski norms qM: {'-2/25': 10, '10/9': 6, '0': 20, '262/225': 30, '2': 6}
+special edges: zero=20, single_link=[], A3_step=2, other_null=[]
+240 roots categories: {'spacelike_other': 206, 'timelike': 10, 'zero': 20, 'A3_step': 4}
+240 roots norms qM: {'-2/25': 10, '0': 20, '12/25': 40, '142/225': 30, '148/225': 60, '10/9': 12, '262/225': 60, '2': 8}
+126 tetrahedra 4D affine ranks: {1: 40, 2: 60, 3: 21, 0: 5}, 3D tau-frame ranks: {1: 40, 2: 60, 3: 21, 0: 5}, regular 3D tets: 0
+
+--- Map C: v_C4 (four-day frame map, C4 = s_0 s_8 s_7) ---
+rank=4, ker_dim=4, roots_in_ker=2, ker_in_W_spaces={'V1(b)': 0, 'V2(u2)': 0, 'V3(thirds)': 0, 'V5(fifths)': 1}
+distinct 4D vertices of S_a: 8 -> [['(0, 0, 0, 0)', ['p0']], ['(-6, -5, -4, -3)', ['h1']], ['(-6, -4, -2, -4)', ['h2']], ['(-6, -3, -4, -5)', ['h3']], ['(-6, -6, -6, -6)', ['h4', 'h5']], ['(-5, -4, -3, -2)', ['a1']], ['(-5, -3, -5, -3)', ['a2']], ['(-5, -2, -3, -4)', ['a3']]]
+distinct 3D (tau-frame) vertices of S_a: 5 -> [['(0, 0, 0)', ['p0', 'h4', 'h5']], ['(-2, -1, 0)', ['h1', 'a1']], ['(-2, 0, -2)', ['h2']], ['(0, -1, -2)', ['h3', 'a3']], ['(0, -2, 0)', ['a2']]]
+3D (tau-frame) squared distances among distinct vertices: ['12', '4', '5', '8']
+72 edges by role: {'origin->five': {'timelike': 5}, 'origin->added': {'timelike': 3}, 'five->origin': {'timelike': 5}, 'five->five': {'spacelike_other': 6, 'timelike': 12, 'zero': 2}, 'five->added': {'timelike': 10, 'spacelike_other': 5}, 'added->origin': {'timelike': 3}, 'added->five': {'timelike': 10, 'spacelike_other': 5}, 'added->added': {'spacelike_other': 6}}
+72 edges Minkowski norms qM: {'-238': 4, '-184': 2, '-432': 4, '-142': 4, '-188': 2, '2': 16, '8': 4, '-22': 8, '-12': 4, '-4': 4, '-40': 4, '12': 2, '0': 2, '-70': 8, '-44': 4}
+special edges: zero=2, single_link=[], A3_step=0, other_null=[]
+240 roots categories: {'spacelike_other': 56, 'timelike': 182, 'zero': 2}
+240 roots norms qM: {'-432': 4, '-300': 2, '-238': 16, '-192': 6, '-188': 4, '-184': 8, '-142': 16, '-108': 6, '-70': 32, '-48': 12, '-44': 8, '-40': 16, '-22': 32, '-12': 8, '-8': 4, '-4': 8, '0': 2, '2': 32, '4': 4, '8': 8, '12': 8, '16': 4}
+126 tetrahedra 4D affine ranks: {3: 98, 2: 28}, 3D tau-frame ranks: {3: 36, 2: 77, 1: 13}, regular 3D tets: 0
+
+--- Map D: v_latch (latch frame map, s_1, s_2) ---
+rank=3, ker_dim=5, roots_in_ker=4, ker_in_W_spaces={'V1(b)': 0, 'V2(u2)': 0, 'V3(thirds)': 1, 'V5(fifths)': 2}
+distinct 4D vertices of S_a: 7 -> [['(0, 0, 0, 0)', ['p0']], ['(-6, -4, -1, -3)', ['h1']], ['(-6, -6, -6, -6)', ['h2']], ['(-6, -6, -3, -3)', ['h3', 'h5']], ['(-6, -4, -4, -6)', ['h4']], ['(-5, -5, -5, -5)', ['a1', 'a2']], ['(-5, -3, -3, -5)', ['a3']]]
+distinct 3D (tau-frame) vertices of S_a: 4 -> [['(0, 0, 0)', ['p0', 'h2', 'a1', 'a2']], ['(-3, 0, -2)', ['h1']], ['(-3, 0, 0)', ['h3', 'h5']], ['(0, 0, -2)', ['h4', 'a3']]]
+3D (tau-frame) squared distances among distinct vertices: ['13', '4', '9']
+72 edges by role: {'origin->five': {'timelike': 5}, 'origin->added': {'timelike': 3}, 'five->origin': {'timelike': 5}, 'five->five': {'timelike': 14, 'spacelike_other': 4, 'zero': 2}, 'five->added': {'timelike': 6, 'spacelike_other': 9}, 'added->origin': {'timelike': 3}, 'added->five': {'timelike': 6, 'spacelike_other': 9}, 'added->added': {'zero': 2, 'timelike': 4}}
+72 edges Minkowski norms qM: {'-134': 2, '-432': 2, '-234': 4, '-296': 2, '-300': 4, '-188': 2, '-62': 2, '-8': 10, '-18': 6, '-14': 4, '6': 10, '-12': 6, '-44': 2, '10': 8, '0': 4, '4': 4}
+special edges: zero=4, single_link=[], A3_step=0, other_null=[]
+240 roots categories: {'timelike': 188, 'spacelike_other': 48, 'zero': 4}
+240 roots norms qM: {'-432': 2, '-300': 4, '-296': 4, '-234': 8, '-192': 8, '-188': 4, '-138': 8, '-134': 8, '-108': 10, '-104': 16, '-66': 12, '-62': 8, '-48': 16, '-44': 12, '-18': 16, '-14': 16, '-12': 16, '-8': 20, '0': 4, '4': 8, '6': 20, '10': 16, '16': 2, '36': 2}
+126 tetrahedra 4D affine ranks: {3: 64, 2: 60, 1: 2}, 3D tau-frame ranks: {2: 92, 1: 33, 0: 1}, regular 3D tets: 0
+
+v_C4 scaled single-link edges (c * n_j): []
+--- Image of S_a and S_b on hexagonal plane V3 ---
+S_a in dual A2* coords (m1, m2) = (<x,r1>, <x,r2>): {'p0': ['0', '0'], 'h1': ['0', '0'], 'h2': ['0', '0'], 'h3': ['0', '0'], 'h4': ['0', '0'], 'h5': ['0', '0'], 'a1': ['1', '0'], 'a2': ['0', '-1'], 'a3': ['-1', '1']}
+S_b in dual A2* coords (m1, m2) = (<x,r1>, <x,r2>): {'p0': ['0', '0'], 'h1': ['0', '0'], 'h2': ['0', '0'], 'h3': ['0', '0'], 'h4': ['0', '0'], 'h5': ['0', '0'], 'b1': ['-1', '1'], 'b2': ['1', '0'], 'b3': ['0', '-1']}
+240 roots distinct points on V3: 13 by squared norm: {'0': 72, '2/3': 162, '2': 6}
